@@ -106,13 +106,12 @@ test('anonymous analytics bridge keeps token private and strips additional field
 })
 
 // New catalog items use the same private OMS checkout bridge as existing stock.
-test('electronics, filament and mixed rack order keep authoritative totals', async t => {
+test('electronics and mixed rack order keep authoritative totals', async t => {
  const {post,received}=await fixture(t)
- const items=[{id:1001,quantity:2},{id:1009,quantity:1},{id:8,color:'Black',quantity:3}]
- assert.equal((await post({...order,items,expected_total_cents:1365000})).status,201)
- assert.equal(received[0].body.total_cents,1365000)
+ const items=[{id:1001,quantity:2},{id:8,color:'Black',quantity:3}]
+ assert.equal((await post({...order,items,expected_total_cents:875000})).status,201)
+ assert.equal(received[0].body.total_cents,875000)
  assert.match(received[0].body.product,/ESP32 Development Board/)
- assert.match(received[0].body.product,/eSUN PLA/)
  assert.match(received[0].body.product,/Black/)
  assert.equal((await post({...order,items,expected_total_cents:1})).status,409)
  assert.equal(received.length,1)
@@ -173,4 +172,10 @@ test('Meta withdrawal is same-origin, validates keys and uses private server bri
  assert.equal(received[0].path,'/api/website/meta/withdraw')
  assert.deepEqual(received[0].body,body)
  assert.equal(received[0].headers.authorization,'Bearer test-only-key')
+})
+
+test('sold-out filament cannot be checked out',async t=>{
+ const {post,received}=await fixture(t)
+ for(const id of [1009,1010,1011]) assert.equal((await post({...order,items:[{id,quantity:1}]})).status,400)
+ assert.equal(received.length,0)
 })

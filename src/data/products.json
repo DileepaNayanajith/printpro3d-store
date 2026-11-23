@@ -535,8 +535,8 @@
     "price": 4900,
     "thumbnail": "/products/esun-pla-wht.webp",
     "category": "filament",
-    "stock": null,
-    "badge": "New arrival",
+    "stock": 0,
+    "badge": "Sold out",
     "description": "A 1 kg spool of eSUN PLA+ filament in white for FDM 3D printing. Suitable for everyday models, prototypes and printed accessories.",
     "features": [
       "eSUN PLA+",
@@ -558,8 +558,8 @@
     "price": 4900,
     "thumbnail": "/products/esun-pla-blk.webp",
     "category": "filament",
-    "stock": null,
-    "badge": "New arrival",
+    "stock": 0,
+    "badge": "Sold out",
     "description": "A 1 kg spool of eSUN PLA+ filament in black for FDM 3D printing. Suitable for everyday models, prototypes and printed accessories.",
     "features": [
       "eSUN PLA+",
@@ -581,8 +581,8 @@
     "price": 4900,
     "thumbnail": "/products/esun-pla-gry.webp",
     "category": "filament",
-    "stock": null,
-    "badge": "New arrival",
+    "stock": 0,
+    "badge": "Sold out",
     "description": "A 1 kg spool of eSUN PLA+ filament in gray for FDM 3D printing. Suitable for everyday models, prototypes and printed accessories.",
     "features": [
       "eSUN PLA+",
