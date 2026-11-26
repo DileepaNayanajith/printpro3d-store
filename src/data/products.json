@@ -958,5 +958,38 @@
     "colorImages": null,
     "bulkMin": null,
     "bulkPrice": null
+  },
+  {
+    "id": 1036,
+    "title": "AI Robot DIY Kit — ESP32-S3",
+    "sku": "P3D-AI-ROBOT-DIY-S3",
+    "price": 6990,
+    "category": "robotics",
+    "thumbnail": "/products/ai-robot-diy-kit.png",
+    "images": [
+      "/products/ai-robot-diy-kit.png"
+    ],
+    "stock": null,
+    "badge": "New arrival",
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null,
+    "description": "Build your own Wi-Fi-enabled AI robot with voice chat, animated eyes and touch control. Choose a Black or White 3D-printed case. This is a DIY kit: assembly and Wi-Fi are required. Islandwide delivery available.",
+    "features": [
+      "AI voice chat",
+      "Animated eyes and touch control",
+      "Wi-Fi enabled — Wi-Fi required",
+      "ESP32-S3 controller",
+      "1.3-inch OLED display",
+      "Microphone and speaker",
+      "MAX98357A amplifier",
+      "Li-Po battery, USB-C charger and power switch",
+      "3D-printed case in Black or White",
+      "DIY kit — assembly required"
+    ]
   }
 ]
