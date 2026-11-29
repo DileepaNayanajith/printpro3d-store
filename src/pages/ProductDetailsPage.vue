@@ -62,6 +62,13 @@ const toggleWishlist = () => {
           <div v-if="product.images" class="mt-4 grid grid-cols-5 gap-2">
             <button v-for="(image,index) in product.images" :key="image" @click="selectedImage=image" :aria-label="`View ${product.title} photo ${index+1}`" :aria-pressed="selectedImage===image" :class="['overflow-hidden rounded-lg border-2',selectedImage===image?'border-cyan-500':'border-slate-200']"><img :src="image" :alt="`${product.title} photo ${index+1}`" loading="lazy" class="aspect-square w-full object-cover" /></button>
           </div>
+          <section v-if="product.video" class="mt-6">
+            <h2 class="mb-3 text-lg font-bold text-slate-900">Watch the working demo</h2>
+            <video :key="product.video" controls playsinline preload="none" :poster="product.thumbnail" :aria-label="`${product.title} working demo`" class="max-h-[32rem] w-full rounded-2xl bg-black">
+              <source :src="product.video" type="video/mp4" />
+              <a :href="product.video">Watch the demo video</a>
+            </video>
+          </section>
         </div>
 
         <div class="lg:sticky lg:top-40">

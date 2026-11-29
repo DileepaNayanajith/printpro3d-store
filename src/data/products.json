@@ -991,5 +991,39 @@
       "3D-printed case in Black or White",
       "DIY kit — assembly required"
     ]
+  },
+  {
+    "id": 1037,
+    "title": "AI Desk Buddy — Smart AI Companion",
+    "sku": "P3D-AI-DESK-BUDDY",
+    "price": 7500,
+    "category": "robotics",
+    "thumbnail": "/products/ai-desk-buddy.jpg",
+    "images": [
+      "/products/ai-desk-buddy.jpg"
+    ],
+    "video": "/products/ai-desk-buddy-demo.mp4",
+    "stock": null,
+    "badge": "New arrival",
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null,
+    "description": "Meet your cute and smart AI desk companion, locally built by PrintPro3D. Enjoy English AI voice chat, animated eyes, games and handy everyday tools in a custom 3D-printed design. A companion for your desk or workspace, or a unique gift. Wi-Fi connectivity and a rechargeable battery. Islandwide delivery available.",
+    "features": [
+      "AI voice chat in English",
+      "Cute animated eyes and desktop pet",
+      "Built-in games",
+      "Digital clock and countdown timer",
+      "Weather forecast",
+      "Smart touch controls",
+      "Wi-Fi connectivity",
+      "Rechargeable battery",
+      "Custom 3D-printed design — Black or White",
+      "Locally built by PrintPro3D"
+    ]
   }
 ]
