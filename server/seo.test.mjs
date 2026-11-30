@@ -69,3 +69,14 @@ test('custom-domain origin works with existing production PUBLIC_URL without acc
  for(const origin of ['https://attacker.test','https://printpro3d.lk.attacker.test','http://printpro3d.lk',undefined])assert.equal(allowedOrigin({headers:{origin}},env),false)
  assert.equal(allowedOrigin({headers:{origin:ORIGIN}},{PUBLIC_URL:'https://unrelated.test'}),false)
 })
+
+test('product purchase sections show only applicable offers and quantity controls',async t=>{
+ const base=await fixture(t),catalog=await loadCatalog()
+ for(const p of catalog){
+  const html=await(await fetch(base+'/products/'+p.id)).text()
+  assert.match(html,/type="number"/,`Quantity missing: ${p.id}`)
+  assert.equal(html.includes('Mix colours — the discount'),Boolean(p.bulkMin && p.bulkPrice!=null),`Incorrect offer: ${p.id}`)
+  assert.equal(html.includes('10 slots per rack · Fits 1:64 cars'),p.id===8,`Incorrect rack copy: ${p.id}`)
+  if(p.video)assert.match(html,/<video/)
+ }
+})

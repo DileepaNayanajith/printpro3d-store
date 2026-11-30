@@ -8,6 +8,7 @@ import { useWishlistStore } from '../stores/wishlistStore'
 import catalog from '../data/products.json'
 import { publicProducts, productDescription } from '../lib/seo'
 const productsData=publicProducts(catalog)
+import { unitPrice } from '../lib/pricing'
 import { stockLabel } from '../data/catalog'
 import ProductImage from '../components/ProductImage.vue'
 import { useRecentStore } from '../stores/recentStore'
@@ -23,6 +24,8 @@ const wishlist = useWishlistStore()
 const toast = useToast()
 const recent = useRecentStore()
 const product = computed(() => productsData.find(item => item.id === Number(route.params.id)))
+const validQuantity = computed(() => Number.isInteger(quantity.value) && quantity.value >= 1 && quantity.value <= Math.min(product.value?.stock ?? 99, 99))
+const selectedUnitPrice = computed(() => product.value ? unitPrice(product.value, quantity.value) : 0)
 const relatedProducts = computed(() => productsData.filter(item => item.category === product.value?.category && item.id !== product.value?.id).slice(0, 4))
 const recentlyViewed = computed(() => recent.items.filter(item => item.id !== product.value?.id).slice(0, 4))
 recent.load()
@@ -31,6 +34,7 @@ watch(product, value => { if (value) recent.add(value); selectedColor.value=''; 
 
 const addToCart = () => {
   if (!product.value || product.value.stock === 0) return
+  if (!validQuantity.value) return toast.warning('Please enter a valid whole-number quantity.')
   if (product.value.colors && !selectedColor.value) return toast.warning('Please choose your colour.')
   if (!cart.addToCart({id:product.value.id,color:selectedColor.value},quantity.value)) return toast.warning('Please check the available quantity.')
   toast.success(`${product.value.title} added to cart`)
@@ -38,6 +42,7 @@ const addToCart = () => {
 
 const buyNow = () => {
   if (!product.value || product.value.stock === 0) return
+  if (!validQuantity.value) return toast.warning('Please enter a valid whole-number quantity.')
   if (product.value.colors && !selectedColor.value) return toast.warning('Please choose your colour.')
   if (!cart.addToCart({id:product.value.id,color:selectedColor.value},quantity.value)) return toast.warning('Please check the available quantity.')
   router.push('/checkout')
@@ -78,7 +83,7 @@ const toggleWishlist = () => {
           </div>
           <h1 class="mt-6 text-2xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl">{{ product.title }}</h1>
           <p class="mt-3 break-all text-xs font-semibold text-slate-500">SKU: {{ product.sku }}</p>
-          <p class="mt-5 text-3xl font-black text-blue-600">Rs. {{ product.price.toLocaleString() }}</p>
+          <p class="mt-5 text-3xl font-black text-blue-600">Rs. {{ selectedUnitPrice.toLocaleString() }}</p>
           <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">{{ productDescription(product) }}</p>
 
           <ul v-if="product.features?.length" class="mt-5 space-y-2 text-sm text-slate-600"><li v-for="feature in product.features" :key="feature" class="flex items-center gap-2"><CheckCircleIcon class="h-4 w-4 shrink-0 text-blue-600" />{{ feature }}</li></ul>
@@ -87,16 +92,16 @@ const toggleWishlist = () => {
             <CheckCircleIcon class="h-5 w-5" /> {{ stockLabel(product.stock) }}
           </div>
 
-          <div id="purchase" v-if="product.colors" class="mt-7 space-y-5 scroll-mt-28">
-            <div class="rounded-2xl border border-cyan-400/30 bg-blue-100/10 p-4"><p class="font-bold text-blue-700">3 or more racks: Rs. 1,750 each</p><p class="mt-1 text-sm text-slate-600">1–2 racks: Rs. 1,850 each. Mix colours — the discount applies automatically in your cart.</p></div>
-            <fieldset><legend class="mb-3 font-bold">Choose your colour</legend><div class="flex flex-wrap gap-3"><button v-for="color in product.colors" :key="color" type="button" @click="chooseColor(color)" :aria-pressed="selectedColor===color" :class="['rounded-full border px-5 py-3 font-bold',selectedColor===color?'border-cyan-400 bg-blue-100 text-slate-950':'border-slate-200 text-slate-900']">{{ color }}</button></div></fieldset>
-            <label class="flex items-center gap-4 font-bold">Quantity<input v-model.number="quantity" type="number" min="1" max="99" class="w-24 rounded-xl border border-slate-200 bg-white px-3 py-2" /></label>
-            <p class="text-sm leading-6 text-slate-600">10 slots per rack · Fits 1:64 cars · Combine more racks as your collection grows</p>
-            <p class="text-sm text-slate-600">Rack only. Cars shown in the photos are not included.</p>
+          <div id="purchase" class="mt-7 space-y-5 scroll-mt-28">
+            <div v-if="product.bulkMin && product.bulkPrice != null" class="rounded-2xl border border-cyan-400/30 bg-blue-100/10 p-4"><p class="font-bold text-blue-700">{{ product.bulkMin }} or more: Rs. {{ product.bulkPrice.toLocaleString() }} each</p><p class="mt-1 text-sm text-slate-600">Below {{ product.bulkMin }}: Rs. {{ product.price.toLocaleString() }} each. Mix colours — the discount applies automatically in your cart.</p></div>
+            <fieldset v-if="product.colors?.length"><legend class="mb-3 font-bold">Choose your colour</legend><div class="flex flex-wrap gap-3"><button v-for="color in product.colors" :key="color" type="button" @click="chooseColor(color)" :aria-pressed="selectedColor===color" :class="['rounded-full border px-5 py-3 font-bold',selectedColor===color?'border-cyan-400 bg-blue-100 text-slate-950':'border-slate-200 text-slate-900']">{{ color }}</button></div></fieldset>
+            <label class="flex items-center gap-4 font-bold">Quantity<input v-model.number="quantity" type="number" min="1" :max="Math.min(product.stock ?? 99,99)" step="1" :disabled="product.stock === 0" class="w-24 rounded-xl border border-slate-200 bg-white px-3 py-2" /></label>
+            <p v-if="product.id === 8" class="text-sm leading-6 text-slate-600">10 slots per rack · Fits 1:64 cars · Combine more racks as your collection grows</p>
+            <p v-if="product.id === 8" class="text-sm text-slate-600">Rack only. Cars shown in the photos are not included.</p>
           </div>
           <div class="product-detail-actions mt-9 grid gap-3 sm:grid-cols-2">
-            <button :disabled="product.stock === 0" @click="buyNow" class="buy-now-button inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-6 py-4 font-bold text-white transition hover:bg-orange-600"><BoltIcon class="h-5 w-5" /> Buy it now</button>
-            <button :disabled="product.stock === 0" @click="addToCart" class="primary-button flex-1"><ShoppingBagIcon class="h-5 w-5" /> Add to cart</button>
+            <button :disabled="product.stock === 0 || !validQuantity" @click="buyNow" class="buy-now-button inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-6 py-4 font-bold text-white transition hover:bg-orange-600"><BoltIcon class="h-5 w-5" /> {{ product.stock === 0 ? 'Sold out' : 'Buy it now' }}</button>
+            <button :disabled="product.stock === 0 || !validQuantity" @click="addToCart" class="primary-button flex-1"><ShoppingBagIcon class="h-5 w-5" /> {{ product.stock === 0 ? 'Sold out' : 'Add to cart' }}</button>
             <button @click="toggleWishlist" :class="['sm:col-span-2 inline-flex h-14 items-center justify-center gap-2 rounded-full border px-7 font-bold transition', wishlist.isInWishlist(product.id) ? 'border-rose-500 bg-rose-500 text-slate-900' : 'border-slate-200 text-slate-900 hover:border-rose-400 hover:text-rose-600']">
               <HeartIcon class="h-5 w-5" /> {{ wishlist.isInWishlist(product.id) ? 'Saved' : 'Save' }}
             </button>
