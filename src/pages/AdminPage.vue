@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import productsData from '../data/products.json'
+import productsData from '../data/live-products'
 import { stockLabel } from '../data/catalog'
 import { useRouter } from 'vue-router'
 import { ArrowLeftOnRectangleIcon, ArrowTrendingUpIcon, BanknotesIcon, CubeIcon, ExclamationTriangleIcon, MagnifyingGlassIcon, PrinterIcon, ShoppingBagIcon } from '@heroicons/vue/24/outline'

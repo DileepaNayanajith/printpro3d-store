@@ -1,3 +1,4 @@
+import { startStockUpdates } from './data/live-products'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import './style.css'
@@ -18,6 +19,7 @@ AOS.init({
   once: true,
 })
 
+startStockUpdates()
 const pinia = createPinia()
 installSeo(router)
 startAnalytics(router)

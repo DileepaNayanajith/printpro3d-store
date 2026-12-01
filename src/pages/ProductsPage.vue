@@ -9,7 +9,7 @@ import { computed, ref, watch } from 'vue'
 import StoreDepartments from '../components/StoreDepartments.vue'
 defineProps<{ showHighlights?: boolean }>()
 import { HeartIcon, MagnifyingGlassIcon, ScaleIcon, ShoppingBagIcon } from '@heroicons/vue/24/outline'
-import productsData from '../data/products.json'
+import productsData from '../data/live-products'
 import { publicProducts } from '../lib/seo'
 import { stockLabel } from '../data/catalog'
 import ProductImage from '../components/ProductImage.vue'

@@ -5,7 +5,7 @@ import { BoltIcon, ArrowLeftIcon, CheckCircleIcon, HeartIcon, ShoppingBagIcon, T
 import { useToast } from 'vue-toastification'
 import { useCartStore } from '../stores/cartStore'
 import { useWishlistStore } from '../stores/wishlistStore'
-import catalog from '../data/products.json'
+import catalog from '../data/live-products'
 import { publicProducts, productDescription } from '../lib/seo'
 const productsData=publicProducts(catalog)
 import { unitPrice } from '../lib/pricing'

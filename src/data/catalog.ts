@@ -1,4 +1,4 @@
-import products from './products.json'
+import products from './live-products'
 
 export const stockLabel = (stock: number | null | undefined) =>
   stock == null ? 'In stock' : stock > 0 ? `${stock} in stock` : 'Sold out'

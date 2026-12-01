@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 import { ChevronRightIcon, Squares2X2Icon, XMarkIcon, TruckIcon, CubeTransparentIcon } from '@heroicons/vue/24/outline'
-import catalog from '../data/products.json'
+import catalog from '../data/live-products'
 import ProductImage from './ProductImage.vue'
 defineProps<{ selected: string }>()
 const emit=defineEmits<{ select:[category:string] }>()

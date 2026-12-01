@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { BoltIcon, ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '@heroicons/vue/24/outline'
-import catalog from '../data/products.json'
+import catalog from '../data/live-products'
 import ProductImage from './ProductImage.vue'
 import { useBuyNow } from '../composables/useBuyNow'
 const { buyNow } = useBuyNow()

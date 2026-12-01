@@ -11,9 +11,10 @@ async function fixture(t) {
   const root=await mkdtemp(join(tmpdir(),'pp3d-store-'))
   await writeFile(join(root,'index.html'),'<html>PRINTPRO3D fixture</html>')
   await writeFile(join(root,'movie.mp4'),'0123456789')
-  const received=[]
+  const received=[],stock={}
   const backend=createServer(async(req,res)=>{
     let raw='';for await(const chunk of req)raw+=chunk
+    if(req.url==='/api/website/stock'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({stock}))}
     received.push({path:req.url,headers:req.headers,body:raw?JSON.parse(raw):null})
     res.setHeader('Content-Type','application/json')
     if(req.url.endsWith('/login'))return res.end(JSON.stringify({token:'a'.repeat(43),name:'Fixture'}))
@@ -25,7 +26,7 @@ async function fixture(t) {
   const base=`http://127.0.0.1:${server.address().port}`
   t.after(async()=>{server.closeAllConnections();backend.closeAllConnections();await Promise.all([new Promise(r=>server.close(r)),new Promise(r=>backend.close(r))]);await rm(root,{recursive:true,force:true})})
   const post=(body,origin=env.PUBLIC_URL,path='/api/checkout')=>fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(body)})
-  return {base,post,received}
+  return {base,post,received,stock}
 }
 const order={request_id:'fixture-order-1234567890',fullName:'Test Customer',phone:'0770000000',address:'Test address',city:'Colombo',payment:'cod',items:[{id:6,quantity:1}],expected_total_cents:1890000}
 
@@ -178,4 +179,18 @@ test('sold-out filament cannot be checked out',async t=>{
  const {post,received}=await fixture(t)
  for(const id of [1009,1010,1011]) assert.equal((await post({...order,items:[{id,quantity:1}]})).status,400)
  assert.equal(received.length,0)
+})
+
+test('live stock overrides static sold-out stock and is sent to OMS',async t=>{
+ const {base,post,received,stock}=await fixture(t)
+ stock['1']=2
+ assert.equal((await (await fetch(base+'/api/stock')).json()).stock['1'],2)
+ const catalog=JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../src/data/products.json',import.meta.url),'utf8'))
+ const p=catalog.find(p=>p.id===1)
+ const data={...order,items:[{id:1,quantity:1}],expected_total_cents:p.price*100+40000}
+ assert.equal((await post(data)).status,201)
+ assert.deepEqual(received[0].body.items,[{id:1,color:'',quantity:1}])
+ stock['1']=0
+ assert.equal((await post(data)).status,400)
+ assert.equal(received.length,1)
 })

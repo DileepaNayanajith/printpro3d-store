@@ -1,3 +1,4 @@
+import { inventoryMiddleware } from './inventory.ts'
 import { createServer } from 'node:http'
 import { createReadStream } from 'node:fs'
 import { readFile, stat } from 'node:fs/promises'
@@ -11,7 +12,7 @@ import { loadCatalog, seoFor, sitemap, robotsText, ORIGIN, injectHead } from './
 
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.ico':'image/x-icon','.woff2':'font/woff2'}
 export function createStore(env, directory=resolve('dist')) {
-  const checkout=checkoutMiddleware(env), account=accountMiddleware(env), analytics=analyticsMiddleware(env)
+  const inventory=inventoryMiddleware(env), checkout=checkoutMiddleware(env), account=accountMiddleware(env), analytics=analyticsMiddleware(env)
   const root=resolve(directory)
   return createServer(async(req,res)=>{
     res.setHeader('X-Content-Type-Options','nosniff')
@@ -24,7 +25,7 @@ export function createStore(env, directory=resolve('dist')) {
       if(pathname==='/healthz')return reply(200,{status:'ok'})
       if(pathname.startsWith('/api/')) {
         const next=()=>account(req,res,()=>reply(404,{error:'Not found.'}))
-        return await analytics(req,res,()=>checkout(req,res,next))
+        return await inventory(req,res,()=>analytics(req,res,()=>checkout(req,res,next)))
       }
       if(!['GET','HEAD'].includes(req.method))return reply(405,{error:'Method not allowed.'})
       if(pathname==='/robots.txt' || pathname==='/sitemap.xml') {

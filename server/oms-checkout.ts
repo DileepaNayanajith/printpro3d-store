@@ -1,3 +1,4 @@
+import { stockSnapshot, inventoryMiddleware } from './inventory.ts'
 import { allowedOrigin } from './origins.ts'
 import { unitPrice } from '../src/lib/pricing.ts'
 import { customerToken } from './customer-account.ts'
@@ -39,6 +40,8 @@ export function checkoutMiddleware(env: Record<string, string>): Connect.NextHan
         const key=`${item.id}:${color}`
         variants.set(key,{id:item.id,color,quantity:(variants.get(key)?.quantity||0)+item.quantity})
       }
+      const stock=await stockSnapshot(env)
+      for (const p of catalog) if(Object.hasOwn(stock,String(p.id)))p.stock=stock[String(p.id)]
       for (const [id,qty] of quantities) {
         const product=catalog.find((p: {id:number})=>p.id===id)
         if (qty>99 || (product.stock!==null && qty>product.stock) || !Number.isFinite(product.price) || product.price<0) return reply(400,{error:'An item is unavailable or exceeds available stock. Please update your cart.'})
@@ -70,7 +73,7 @@ export function checkoutMiddleware(env: Record<string, string>): Connect.NextHan
         method:'POST',redirect:'error',signal:AbortSignal.timeout(12000),
         headers:{'Content-Type':'application/json','Authorization':`Bearer ${env.OMS_WEBSITE_TOKEN}`, 'X-Customer-Session':customerToken(req)},
         body:JSON.stringify({request_id:input.request_id,name:input.fullName,phone:input.phone,address:input.address,city:input.city,
-          product:descriptions.join('; '),quantity,total_cents:total,payment:input.payment,...(meta_attribution?{meta_attribution}:{}),
+          items:[...variants.values()],product:descriptions.join('; '),quantity,total_cents:total,payment:input.payment,...(meta_attribution?{meta_attribution}:{}),
           notes:`District: ${String(input.district||'')}\nEmail: ${String(input.email||'')}\n${String(input.notes||'')}`})
       })
       const result=await response.json()
@@ -82,5 +85,5 @@ export function checkoutMiddleware(env: Record<string, string>): Connect.NextHan
 }
 export function omsCheckout(env: Record<string,string>): Plugin {
   const middleware=checkoutMiddleware(env)
-  return {name:'oms-checkout',configureServer(server){server.middlewares.use(middleware)},configurePreviewServer(server){server.middlewares.use(middleware)}}
+  return {name:'oms-checkout',configureServer(server){server.middlewares.use(inventoryMiddleware(env));server.middlewares.use(middleware)},configurePreviewServer(server){server.middlewares.use(inventoryMiddleware(env));server.middlewares.use(middleware)}}
 }

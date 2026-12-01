@@ -1,7 +1,7 @@
 import { trackCart } from '../lib/ga4'
 import { metaCart } from '../lib/meta-pixel'
 import { defineStore } from 'pinia'
-import catalog from '../data/products.json'
+import catalog from '../data/live-products'
 import { unitPrice } from '../lib/pricing'
 
 type CartItem = { id:number; title:string; sku:string; price:number; thumbnail:string; category:string; stock:number|null; badge:string; quantity:number; color:string }

@@ -1,7 +1,7 @@
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
 import { useCartStore } from '../stores/cartStore'
-import catalog from '../data/products.json'
+import catalog from '../data/live-products'
 
 export function useBuyNow() {
   const router=useRouter(), cart=useCartStore(), toast=useToast()
