@@ -11,7 +11,7 @@ async function fixture(t) {
   const root=await mkdtemp(join(tmpdir(),'pp3d-store-'))
   await writeFile(join(root,'index.html'),'<html>PRINTPRO3D fixture</html>')
   await writeFile(join(root,'movie.mp4'),'0123456789')
-  const received=[],stock={}
+  const received=[],stock={},accepted=new Set()
   const backend=createServer(async(req,res)=>{
     let raw='';for await(const chunk of req)raw+=chunk
     if(req.url==='/api/website/stock'){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify({stock}))}
@@ -19,6 +19,11 @@ async function fixture(t) {
     res.setHeader('Content-Type','application/json')
     if(req.url.endsWith('/login'))return res.end(JSON.stringify({token:'a'.repeat(43),name:'Fixture'}))
     if(req.url.endsWith('/config'))return res.end(JSON.stringify({google_enabled:false}))
+    const data=raw?JSON.parse(raw):null
+    if(req.url==='/api/website/orders' && !accepted.has(data.request_id)){
+      for(const item of data.items||[])if(Object.hasOwn(stock,String(item.id)) && stock[String(item.id)]<item.quantity){res.statusCode=409;return res.end(JSON.stringify({error:'Insufficient stock'}))}
+      accepted.add(data.request_id)
+    }
     res.statusCode=201;res.end(JSON.stringify({reference:'WEB-TEST',status:'received'}))
   }).listen(0,'127.0.0.1');await once(backend,'listening')
   const env={OMS_URL:`http://127.0.0.1:${backend.address().port}`,OMS_WEBSITE_TOKEN:'test-only-key',PUBLIC_URL:'https://store.test',OMS_PUBLIC_HTTPS:'1'}
@@ -191,6 +196,7 @@ test('live stock overrides static sold-out stock and is sent to OMS',async t=>{
  assert.equal((await post(data)).status,201)
  assert.deepEqual(received[0].body.items,[{id:1,color:'',quantity:1}])
  stock['1']=0
- assert.equal((await post(data)).status,400)
- assert.equal(received.length,1)
+ assert.equal((await post(data)).status,201) // accepted retry after last unit is gone
+ assert.equal((await post({...data,request_id:'new-order-123456789012345'})).status,409)
+ assert.equal(received.length,3)
 })

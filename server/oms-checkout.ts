@@ -42,9 +42,11 @@ export function checkoutMiddleware(env: Record<string, string>): Connect.NextHan
       }
       const stock=await stockSnapshot(env)
       for (const p of catalog) if(Object.hasOwn(stock,String(p.id)))p.stock=stock[String(p.id)]
+      // Managed stock is checked atomically in OMS after its idempotency lookup.
+      // A retry of an accepted order must still succeed when that order used the last unit.
       for (const [id,qty] of quantities) {
         const product=catalog.find((p: {id:number})=>p.id===id)
-        if (qty>99 || (product.stock!==null && qty>product.stock) || !Number.isFinite(product.price) || product.price<0) return reply(400,{error:'An item is unavailable or exceeds available stock. Please update your cart.'})
+        if (qty>99 || (!Object.hasOwn(stock,String(id)) && product.stock!==null && qty>product.stock) || !Number.isFinite(product.price) || product.price<0) return reply(400,{error:'An item is unavailable or exceeds available stock. Please update your cart.'})
       }
       let subtotal=0, quantity=0
       const descriptions: string[]=[]
