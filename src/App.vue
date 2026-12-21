@@ -1,88 +1,222 @@
 <script setup lang="ts">
 import CookieConsent from './components/CookieConsent.vue'
+import SearchBox from './components/SearchBox.vue'
+import LiveChat from './components/LiveChat.vue'
+import QuickView from './components/QuickView.vue'
 import { consentOpen } from './lib/consent'
-import { trackSearch } from './lib/ga4'
-import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { ChatBubbleLeftRightIcon, MoonIcon, SunIcon, Bars3Icon, MagnifyingGlassIcon, HeartIcon, ShoppingBagIcon, XMarkIcon } from '@heroicons/vue/24/outline'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import { Bars3Icon, HeartIcon, MagnifyingGlassIcon, MoonIcon, ShoppingBagIcon, SunIcon, UserIcon, XMarkIcon } from '@heroicons/vue/24/outline'
 import { useCartStore } from './stores/cartStore'
 import { useWishlistStore } from './stores/wishlistStore'
-import LiveChat from './components/LiveChat.vue'
 import { useCompareStore } from './stores/compareStore'
 import { useThemeStore } from './stores/themeStore'
+import { storeGroups, whatsappLink, WHATSAPP_DISPLAY, COD_DELIVERY_FEE } from './lib/store-config'
 
-const liveChat = ref<InstanceType<typeof LiveChat> | null>(null)
 const theme = useThemeStore()
 const cart = useCartStore()
 const wishlist = useWishlistStore()
 const compare = useCompareStore()
 const route = useRoute()
-const router = useRouter()
-const headerSearch = ref('')
-const searchProducts = () => { trackSearch(headerSearch.value); return router.push({ path: '/products', query: headerSearch.value.trim() ? { q: headerSearch.value.trim() } : {} }) }
-const mobileMenuOpen = ref(false)
+const menu = ref<HTMLDialogElement | null>(null)
+const mobileSearchOpen = ref(false)
+const mobileSearch = ref<InstanceType<typeof SearchBox> | null>(null)
 const year = new Date().getFullYear()
-const navLinks = [{ label: 'Home', to: '/' }, { label: 'Products', to: '/products' }, { label: 'Custom Print', to: '/custom-print' }, { label: 'Compare', to: '/compare' }, { label: 'My account', to: '/account' }, { label: 'About', to: '/about' }]
 const isAdminArea = computed(() => route.path.startsWith('/admin'))
+
+const primaryNav = [{ label: 'Shop', to: '/products' }, ...storeGroups.map(group => ({ label: group.label, to: `/products?group=${group.id}` }))]
+const isActive = (to: string) => {
+  const [path, query] = to.split('?')
+  if (route.path !== path) return false
+  const group = typeof route.query.group === 'string' ? route.query.group : ''
+  return query ? query === `group=${group}` : !group
+}
+
+const openMenu = () => menu.value?.showModal()
+const closeMenu = () => menu.value?.close()
+const toggleMobileSearch = async () => {
+  mobileSearchOpen.value = !mobileSearchOpen.value
+  if (mobileSearchOpen.value) { await nextTick(); mobileSearch.value?.focus() }
+}
 
 onMounted(() => { cart.loadCart(); wishlist.loadWishlist(); compare.load() })
 watch(() => route.fullPath, () => {
-  mobileMenuOpen.value = false
-  if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
+  closeMenu()
+  mobileSearchOpen.value = false
+  if (typeof window !== 'undefined') window.scrollTo({ top: 0 })
 })
-const isActive = (to: string) => to === '/' ? route.path === '/' : route.path.startsWith(to)
 </script>
 
 <template>
-  <div :class="['min-h-screen', isAdminArea ? 'bg-slate-950 text-white' : ['storefront bg-slate-50 text-slate-900', { 'dark-theme': theme.theme === 'dark' }]]">
-    <div v-if="!isAdminArea" class="store-announcement bg-blue-600 px-4 py-2 text-center text-[10px] font-semibold text-white sm:text-xs">Islandwide delivery · Cash on delivery · <a href="https://wa.me/94721272082" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">WhatsApp support: 072 127 2082</a></div>
-    <nav @keydown.esc="mobileMenuOpen = false" v-if="!isAdminArea" class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
-      <div class="store-header mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <router-link to="/" class="store-brand flex min-w-0 items-center gap-2" aria-label="PRINTPRO3D home">
-          <img src="/favicon.svg?v=printpro3d-1" alt="" width="40" height="40" class="brand-mark h-10 w-10 shrink-0 rounded-xl" />
-          <span class="brand-name font-black tracking-tight sm:text-2xl">PRINTPRO<span class="text-blue-600">3D</span></span>
+  <div v-if="isAdminArea" class="min-h-screen bg-slate-950 text-white"><router-view /></div>
+  <div v-else :class="['storefront min-h-screen', { 'dark-theme': theme.theme === 'dark' }]">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="announce">
+      <div class="wrap announce-inner">
+        <p><span>Islandwide delivery</span><span class="announce-sep" aria-hidden="true"></span><span>Cash on delivery<span class="hide-sm">, Rs. {{ COD_DELIVERY_FEE }} delivery</span></span><span class="announce-sep hide-md" aria-hidden="true"></span><span class="hide-md">Free delivery with bank deposit</span></p>
+        <a :href="whatsappLink()" target="_blank" rel="noopener noreferrer" class="announce-link">WhatsApp<span class="hide-sm">&nbsp;{{ WHATSAPP_DISPLAY }}</span></a>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <button class="icon-button lg:!hidden" aria-label="Open menu" aria-haspopup="dialog" @click="openMenu"><Bars3Icon class="h-6 w-6" /></button>
+        <router-link to="/" class="brand" aria-label="PRINTPRO3D home">
+          <img src="/brand/mark-112.webp" alt="" width="28" height="28" class="brand-mark" />
+          <span class="brand-word">PRINTPRO3D</span>
         </router-link>
-        <div class="hidden items-center gap-5 xl:flex">
-          <router-link v-for="link in navLinks" :key="link.to" :to="link.to" :class="['text-sm font-semibold transition', isActive(link.to) ? 'text-blue-600' : 'text-slate-600 hover:text-slate-900']">{{ link.label }}</router-link>
-        </div>
-        <div class="header-actions flex shrink-0 items-center gap-1">
-          <button class="icon-button hidden sm:grid" :aria-label="theme.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'" :title="theme.theme === 'light' ? 'Dark theme' : 'Light theme'" @click="theme.toggle()">
-            <MoonIcon v-if="theme.theme === 'light'" class="h-5 w-5" /><SunIcon v-else class="h-5 w-5" />
-          </button>
-          <router-link to="/wishlist" class="icon-button hidden sm:grid" aria-label="Wishlist">
-            <HeartIcon class="h-5 w-5" /><span v-if="wishlist.totalItems" class="count-badge bg-rose-500">{{ wishlist.totalItems }}</span>
-          </router-link>
-          <button @click="liveChat?.open()" class="icon-button sm:hidden" aria-label="Open support chat"><ChatBubbleLeftRightIcon class="h-5 w-5" /></button>
-          <router-link to="/cart" class="icon-button" aria-label="Cart">
-            <ShoppingBagIcon class="h-5 w-5" /><span v-if="cart.totalItems" class="count-badge bg-blue-100 text-slate-950">{{ cart.totalItems }}</span>
-          </router-link>
-          <button class="icon-button xl:hidden" :aria-expanded="mobileMenuOpen" aria-controls="store-menu" aria-label="Toggle menu" @click="mobileMenuOpen = !mobileMenuOpen">
-            <XMarkIcon v-if="mobileMenuOpen" class="h-6 w-6" /><Bars3Icon v-else class="h-6 w-6" />
-          </button>
+        <nav class="primary-nav" aria-label="Main">
+          <router-link v-for="link in primaryNav" :key="link.to" :to="link.to" :class="['nav-link', { 'is-active': isActive(link.to) }]" :aria-current="isActive(link.to) ? 'page' : undefined">{{ link.label }}</router-link>
+        </nav>
+        <div class="header-search"><SearchBox id="header-search" /></div>
+        <div class="header-actions">
+          <button class="icon-button search-toggle" :aria-expanded="mobileSearchOpen" aria-controls="mobile-search" aria-label="Search" @click="toggleMobileSearch"><MagnifyingGlassIcon class="h-[22px] w-[22px]" /></button>
+          <router-link to="/account" class="icon-button max-lg:!hidden" aria-label="My account"><UserIcon class="h-[22px] w-[22px]" /></router-link>
+          <router-link to="/wishlist" class="icon-button max-sm:!hidden" :aria-label="`Wishlist${wishlist.totalItems ? `, ${wishlist.totalItems} saved` : ''}`"><HeartIcon class="h-[22px] w-[22px]" /><span v-if="wishlist.totalItems" class="count-badge">{{ wishlist.totalItems }}</span></router-link>
+          <button class="icon-button max-lg:!hidden" :aria-label="theme.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'" @click="theme.toggle()"><MoonIcon v-if="theme.theme === 'light'" class="h-[22px] w-[22px]" /><SunIcon v-else class="h-[22px] w-[22px]" /></button>
+          <router-link to="/cart" class="icon-button" :aria-label="`Cart${cart.totalItems ? `, ${cart.totalItems} items` : ', empty'}`"><ShoppingBagIcon class="h-[22px] w-[22px]" /><span v-if="cart.totalItems" class="count-badge">{{ cart.totalItems }}</span></router-link>
         </div>
       </div>
-      <form class="store-search mx-auto flex max-w-7xl gap-2 px-5 pb-3 sm:px-8" role="search" @submit.prevent="searchProducts">
-        <label class="relative min-w-0 flex-1"><MagnifyingGlassIcon class="absolute left-4 top-3 h-5 w-5 text-slate-500" /><input v-model="headerSearch" type="search" aria-label="Search the store" placeholder="Search products or SKU…" class="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm" /></label>
-        <button type="submit" class="rounded-xl bg-blue-600 px-5 text-sm font-bold text-white hover:bg-blue-700">Search</button>
-      </form>
-      <div id="store-menu" v-if="mobileMenuOpen" class="mobile-store-menu border-t border-slate-200 px-5 py-4 xl:hidden">
-        <router-link v-for="link in navLinks" :key="link.to" :to="link.to" class="block rounded-xl px-4 py-3 font-semibold text-slate-700 hover:bg-slate-100 hover:text-blue-600">{{ link.label }}</router-link>
-        <div class="mobile-menu-tools flex gap-2 border-t border-slate-200 pt-3 sm:hidden">
-          <router-link to="/wishlist" class="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-slate-100 text-sm font-semibold"><HeartIcon class="h-5 w-5" /> Wishlist <span v-if="wishlist.totalItems">({{ wishlist.totalItems }})</span></router-link>
-          <button @click="theme.toggle()" class="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-slate-100 text-sm font-semibold"><MoonIcon v-if="theme.theme === 'light'" class="h-5 w-5" /><SunIcon v-else class="h-5 w-5" /> {{ theme.theme === 'light' ? 'Dark mode' : 'Light mode' }}</button>
+      <div v-show="mobileSearchOpen" id="mobile-search" class="wrap mobile-search"><SearchBox id="mobile-search-box" ref="mobileSearch" @done="mobileSearchOpen = false" /></div>
+    </header>
+
+    <dialog ref="menu" class="drawer" aria-label="Menu" @click="event => { if (event.target === event.currentTarget) closeMenu() }">
+      <div class="drawer-head">
+        <span class="brand-word">PRINTPRO3D</span>
+        <button class="icon-button" aria-label="Close menu" autofocus @click="closeMenu"><XMarkIcon class="h-6 w-6" /></button>
+      </div>
+      <nav class="drawer-nav" aria-label="Shop">
+        <router-link v-for="link in primaryNav" :key="link.to" :to="link.to" :aria-current="isActive(link.to) ? 'page' : undefined">{{ link.label }}</router-link>
+      </nav>
+      <nav class="drawer-nav drawer-nav-secondary" aria-label="More">
+        <router-link to="/custom-print">Custom 3D print quote</router-link>
+        <router-link to="/account">My account and orders</router-link>
+        <router-link to="/wishlist">Wishlist<span v-if="wishlist.totalItems" class="t-muted"> ({{ wishlist.totalItems }})</span></router-link>
+        <router-link to="/compare">Compare<span v-if="compare.items.length" class="t-muted"> ({{ compare.items.length }})</span></router-link>
+        <router-link to="/contact">Contact and support</router-link>
+      </nav>
+      <div class="drawer-foot">
+        <button class="btn btn-line w-full" @click="theme.toggle()"><MoonIcon v-if="theme.theme === 'light'" class="h-5 w-5" /><SunIcon v-else class="h-5 w-5" />{{ theme.theme === 'light' ? 'Dark theme' : 'Light theme' }}</button>
+        <a :href="whatsappLink()" target="_blank" rel="noopener noreferrer" class="btn btn-ink w-full">WhatsApp {{ WHATSAPP_DISPLAY }}</a>
+      </div>
+    </dialog>
+
+    <main id="main" tabindex="-1"><router-view v-slot="{ Component }"><transition name="page" mode="out-in"><component :is="Component" /></transition></router-view></main>
+
+    <footer class="site-footer on-dark">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <p class="brand-word text-[1.35rem]">PRINTPRO3D</p>
+          <p class="mt-3 max-w-xs text-[.95rem] leading-relaxed text-[var(--dark-muted)]">3D printing, electronics, robotics and RC for makers in Sri Lanka.</p>
+          <a :href="whatsappLink()" target="_blank" rel="noopener noreferrer" class="btn btn-line btn-sm mt-6">WhatsApp {{ WHATSAPP_DISPLAY }}</a>
+        </div>
+        <div>
+          <p class="footer-head">Shop</p>
+          <ul class="footer-list">
+            <li><router-link to="/products">All products</router-link></li>
+            <li v-for="group in storeGroups" :key="group.id"><router-link :to="`/products?group=${group.id}`">{{ group.label }}</router-link></li>
+            <li><router-link to="/custom-print">Custom 3D printing</router-link></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head">Help</p>
+          <ul class="footer-list">
+            <li><router-link to="/account">Orders and tracking</router-link></li>
+            <li><router-link to="/contact">Contact</router-link></li>
+            <li><router-link to="/warranty">Warranty and returns</router-link></li>
+            <li><router-link to="/compare">Compare products</router-link></li>
+            <li><router-link to="/about">About PRINTPRO3D</router-link></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head">Delivery and payment</p>
+          <ul class="footer-list footer-facts">
+            <li>Islandwide delivery</li>
+            <li>Cash on delivery, Rs. {{ COD_DELIVERY_FEE }} delivery</li>
+            <li>Bank deposit, free delivery</li>
+            <li>Prices in Sri Lankan rupees</li>
+          </ul>
         </div>
       </div>
-    </nav>
-    <main><router-view v-slot="{ Component }"><transition name="page" mode="out-in"><component :is="Component" /></transition></router-view></main>
-    <LiveChat ref="liveChat" v-if="!isAdminArea" />
-    <CookieConsent v-if="!isAdminArea" />
-    <footer v-if="!isAdminArea" class="border-t border-slate-200 bg-slate-50">
-      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-3">
-        <div><p class="text-xl font-black">PRINTPRO<span class="text-blue-600">3D</span></p><p class="mt-4 max-w-sm text-sm leading-6 text-slate-600">Premium 3D printing, RC products and engineering solutions built for makers in Sri Lanka.</p></div>
-        <div><p class="text-sm font-bold uppercase tracking-widest text-slate-500">Explore</p><div class="mt-4 flex flex-col gap-3 text-sm text-slate-600"><router-link to="/products" class="hover:text-blue-600">Products</router-link><router-link to="/custom-print" class="hover:text-blue-600">Custom STL Print</router-link><router-link to="/compare" class="hover:text-blue-600">Compare</router-link><router-link to="/about" class="hover:text-blue-600">About</router-link><router-link to="/contact" class="hover:text-blue-600">Contact</router-link></div></div>
-        <div><p class="text-sm font-bold uppercase tracking-widest text-slate-500">Policies</p><div class="mt-4 flex flex-col gap-3 text-sm text-slate-600"><router-link to="/terms" class="hover:text-blue-600">Terms & Conditions</router-link><router-link to="/privacy">Privacy policy</router-link><button class="text-left" @click="consentOpen = true">Privacy settings</button><router-link to="/warranty" class="hover:text-blue-600">Warranty Policy</router-link></div></div>
+      <div class="wrap footer-base">
+        <p>© {{ year }} PRINTPRO3D</p>
+        <div class="footer-legal">
+          <router-link to="/terms">Terms</router-link>
+          <router-link to="/privacy">Privacy</router-link>
+          <button type="button" @click="consentOpen = true">Privacy settings</button>
+        </div>
       </div>
-      <div class="border-t border-slate-200 py-6 text-center text-xs text-slate-500">© {{ year }} PRINTPRO3D. All rights reserved.</div>
     </footer>
+
+    <QuickView />
+    <LiveChat />
+    <CookieConsent />
   </div>
 </template>
+
+<style scoped>
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 200; padding: 10px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); font-weight: 500; }
+.skip-link:focus { top: 12px; }
+main:focus { outline: none; }
+/* Reserve the viewport while a lazy page loads so the footer never jumps up and back down. */
+main { min-height: calc(100svh - var(--header-h, 64px)); }
+
+.announce { background: var(--dark); color: var(--dark-ink); font-size: .8125rem; }
+.announce-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 36px; }
+.announce p { display: flex; align-items: center; gap: 12px; margin: 0; color: #d6d6d3; }
+.announce-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--accent); }
+.announce-link { color: var(--dark-ink); font-weight: 500; text-decoration: underline; text-decoration-color: #555; text-underline-offset: 3px; white-space: nowrap; display: inline-flex; align-items: center; min-height: 24px; }
+.announce-link:hover { text-decoration-color: var(--accent); }
+@media (max-width: 1023px) { .hide-md { display: none; } }
+@media (max-width: 767px) { .hide-sm { display: none; } .announce { font-size: .75rem; } .announce p { gap: 8px; white-space: nowrap; } }
+@media (max-width: 359px) { .announce p > span:nth-child(n+2) { display: none; } }
+
+.site-header { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--bg) 97%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+.header-row { display: flex; align-items: center; gap: 8px; height: var(--header-h); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); flex-shrink: 0; margin-right: 8px; }
+.brand-mark { width: 28px; height: 28px; border-radius: 6px; }
+.brand-word { font-weight: 650; letter-spacing: -.035em; font-size: 1.15rem; color: inherit; }
+.primary-nav { display: none; align-items: center; gap: 2px; }
+.nav-link { position: relative; padding: 8px 12px; border-radius: 6px; font-size: .9rem; font-weight: 500; color: var(--muted); white-space: nowrap; transition: color .15s; }
+.nav-link:hover, .nav-link.is-active { color: var(--ink); }
+.nav-link.is-active::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; background: var(--accent); }
+.header-search { display: none; flex: 1; max-width: 420px; margin-left: auto; }
+.header-actions { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.mobile-search { padding-bottom: 12px; }
+@media (min-width: 1024px) {
+  .primary-nav { display: flex; }
+  .header-actions { margin-left: 12px; }
+  .site-header { --header-h: 72px; }
+}
+@media (max-width: 1023px) { .brand { margin-left: 2px; } }
+@media (min-width: 1200px) {
+  .header-search { display: block; }
+  .search-toggle, .mobile-search { display: none !important; }
+}
+@media (max-width: 380px) { .brand-mark { display: none; } }
+
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
+.drawer-nav { display: flex; flex-direction: column; padding: 8px 8px 12px; }
+.drawer-nav a { display: flex; align-items: center; min-height: 52px; padding: 0 12px; border-radius: 8px; font-size: 1.25rem; font-weight: 550; letter-spacing: -.02em; color: var(--ink); }
+.drawer-nav a[aria-current="page"] { color: var(--accent-ink); }
+.drawer-nav a:hover { background: var(--surface-2); }
+.drawer-nav-secondary { border-top: 1px solid var(--line); padding-top: 12px; }
+.drawer-nav-secondary a { font-size: 1rem; font-weight: 450; min-height: 46px; }
+.drawer-foot { display: grid; gap: 8px; padding: 16px 20px 24px; border-top: 1px solid var(--line); }
+
+.site-footer { margin-top: 0; background: var(--dark); color: var(--dark-ink); }
+.footer-grid { display: grid; gap: 40px; padding-top: 64px; padding-bottom: 48px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+.footer-head { font-size: .8125rem; font-weight: 500; color: var(--dark-muted); }
+.footer-list { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.footer-list a { display: inline-flex; min-height: 32px; align-items: center; color: var(--dark-ink); font-size: .95rem; }
+.footer-list a:hover { color: var(--accent); }
+.footer-facts li { color: #cfcfcb; font-size: .95rem; min-height: 32px; display: flex; align-items: center; }
+.footer-base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; padding-bottom: 28px; border-top: 1px solid var(--dark-line); font-size: .8125rem; color: var(--dark-muted); }
+.footer-base p { margin: 0; }
+.footer-legal { display: flex; gap: 20px; align-items: center; }
+.footer-legal a, .footer-legal button { color: var(--dark-muted); min-height: 32px; display: inline-flex; align-items: center; font-size: inherit; }
+.footer-legal a:hover, .footer-legal button:hover { color: var(--dark-ink); }
+@media (max-width: 767px) { .site-footer { padding-bottom: var(--dock, 0px); } }
+</style>

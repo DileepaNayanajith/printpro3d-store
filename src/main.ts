@@ -11,14 +11,6 @@ import { useCartStore } from './stores/cartStore'
 import { startAnalytics } from './lib/analytics'
 import Toast from 'vue-toastification'
 import 'vue-toastification/dist/index.css'
-import AOS from 'aos'
-import 'aos/dist/aos.css'
-
-AOS.init({
-  duration: 800,
-  once: true,
-})
-
 startStockUpdates()
 const pinia = createPinia()
 installSeo(router)
@@ -27,7 +19,7 @@ startAnalytics(router)
 createApp(App)
   .use(router)
   .use(pinia)
-  .use(Toast)
+  .use(Toast, { position: 'bottom-center', timeout: 3200, hideProgressBar: true, closeButton: false, maxToasts: 3, transition: 'Vue-Toastification__fade' })
   .mount('#app')
 
 void router.isReady().then(() => {

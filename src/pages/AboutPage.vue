@@ -1,57 +1,51 @@
 <script setup lang="ts">
-import { CheckBadgeIcon, CubeTransparentIcon, LightBulbIcon, RocketLaunchIcon, ShoppingBagIcon, TruckIcon } from '@heroicons/vue/24/outline'
-
 const pillars = [
-  { icon: CubeTransparentIcon, title: 'Curated products', text: 'A focused selection of camera drones, RC crawlers and maker-friendly technology.' },
-  { icon: CheckBadgeIcon, title: 'Clear information', text: 'Straightforward prices, stock indicators and product details to help you choose confidently.' },
-  { icon: TruckIcon, title: 'Flexible delivery', text: 'Islandwide delivery with cash-on-delivery and free-delivery bank deposit options.' },
+  { title: 'Curated products', text: 'A focused selection of maker electronics, robotics, 3D printing supplies, RC vehicles and camera drones.' },
+  { title: 'Clear information', text: 'Straightforward prices in LKR, live stock indicators and product details to help you choose confidently.' },
+  { title: 'Flexible delivery', text: 'Islandwide delivery with cash-on-delivery and free-delivery bank deposit options.' },
+  { title: 'Made to order', text: 'Custom 3D printing from your own STL files, quoted by a person on WhatsApp.' },
 ]
-
 const journey = [
-  { icon: LightBulbIcon, number: '01', title: 'Discover', text: 'Explore the collection, compare prices and find the right product.' },
-  { icon: ShoppingBagIcon, number: '02', title: 'Order', text: 'Add your favourites to the cart and choose a convenient payment option.' },
-  { icon: RocketLaunchIcon, number: '03', title: 'Enjoy', text: 'We confirm your order and arrange secure islandwide delivery.' },
+  { title: 'Discover', text: 'Explore the collection, compare prices and find the right product.' },
+  { title: 'Order', text: 'Add your favourites to the cart and choose a convenient payment option.' },
+  { title: 'Receive', text: 'We confirm your order and arrange islandwide delivery.' },
 ]
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 text-slate-900">
-    <section class="relative isolate overflow-hidden border-b border-slate-200 px-5 py-24 sm:px-8 lg:py-32">
-      <div class="absolute left-1/2 top-0 -z-10 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-blue-100/10 blur-3xl"></div>
-      <div class="mx-auto max-w-7xl">
-        <div class="max-w-4xl" data-aos="fade-up">
-          <p class="section-kicker">About PRINTPRO3D</p>
-          <h1 class="mt-5 text-5xl font-black leading-[1.02] tracking-tight sm:text-7xl">Technology for people who love to <span class="text-blue-600">build.</span></h1>
-          <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl">PRINTPRO3D brings exciting RC technology, camera drones and engineering-inspired products together in a simple, modern shopping experience.</p>
-        </div>
-      </div>
+  <div class="about">
+    <section class="wrap a-hero">
+      <h1 class="t-display a-title">Technology for people who love to build.</h1>
+      <p class="t-lead mt-6 max-w-2xl">PRINTPRO3D is a Sri Lankan store for makers: development boards and sensors, robotics kits, 3D printing, RC vehicles and drones, with custom printing for the parts you can’t buy.</p>
     </section>
-
-    <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-      <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <div data-aos="fade-up"><p class="section-kicker">Our approach</p><h2 class="section-title">Focused on better choices.</h2><p class="mt-5 text-lg leading-8 text-slate-600">We keep the store clear and easy to use so customers can spend less time searching and more time creating, flying and exploring.</p></div>
-        <div class="grid gap-5 sm:grid-cols-3">
-          <article v-for="(pillar, index) in pillars" :key="pillar.title" class="glass-card" data-aos="fade-up" :data-aos-delay="index * 80"><component :is="pillar.icon" class="h-8 w-8 text-blue-600" /><h3 class="mt-7 text-lg font-black">{{ pillar.title }}</h3><p class="mt-3 text-sm leading-6 text-slate-600">{{ pillar.text }}</p></article>
-        </div>
-      </div>
+    <section class="wrap a-sec" aria-labelledby="approach">
+      <h2 id="approach" class="t-h2">Our approach</h2>
+      <ul class="pillars"><li v-for="p in pillars" :key="p.title"><h3 class="t-h3">{{ p.title }}</h3><p>{{ p.text }}</p></li></ul>
     </section>
-
-    <section class="border-y border-slate-200 bg-slate-100 py-24">
-      <div class="mx-auto max-w-7xl px-5 sm:px-8">
-        <div class="text-center" data-aos="fade-up"><p class="section-kicker">How it works</p><h2 class="section-title">From discovery to delivery.</h2></div>
-        <div class="mt-14 grid gap-5 md:grid-cols-3">
-          <article v-for="(step, index) in journey" :key="step.number" class="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7" data-aos="fade-up" :data-aos-delay="index * 90">
-            <span class="absolute right-5 top-2 text-7xl font-black text-slate-900/[0.04]">{{ step.number }}</span><component :is="step.icon" class="h-8 w-8 text-blue-600" /><h3 class="mt-8 text-xl font-black">{{ step.title }}</h3><p class="mt-3 leading-7 text-slate-600">{{ step.text }}</p>
-          </article>
-        </div>
-      </div>
+    <section class="wrap a-sec" aria-labelledby="how">
+      <h2 id="how" class="t-h2">From discovery to delivery</h2>
+      <ol class="journey"><li v-for="(step, i) in journey" :key="step.title"><span class="no tabular">{{ i + 1 }}</span><h3 class="t-h3">{{ step.title }}</h3><p>{{ step.text }}</p></li></ol>
     </section>
-
-    <section class="px-5 py-24 sm:px-8">
-      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 rounded-[2rem] bg-blue-100 px-7 py-12 text-slate-950 sm:px-12 md:flex-row md:items-center">
-        <div><p class="text-sm font-black uppercase tracking-[0.2em]">Start exploring</p><h2 class="mt-3 text-3xl font-black sm:text-4xl">Find the product for your next adventure.</h2></div>
-        <router-link to="/products" class="shrink-0 rounded-full bg-slate-50 px-7 py-4 font-bold text-slate-900 transition hover:-translate-y-0.5">Browse products</router-link>
+    <section class="a-cta on-dark">
+      <div class="wrap a-cta-inner">
+        <h2 class="t-h2">Find the parts for your next build.</h2>
+        <div class="flex flex-wrap gap-2"><router-link to="/products" class="btn btn-accent btn-lg">Shop products</router-link><router-link to="/custom-print" class="btn btn-line btn-lg">Get a print quote</router-link></div>
       </div>
     </section>
   </div>
 </template>
+
+<style scoped>
+.a-hero { padding-block: clamp(56px, 9vw, 120px) 56px; border-bottom: 1px solid var(--line); }
+.a-title { max-width: 14ch; }
+.a-sec { padding-block: 64px; }
+.pillars, .journey { display: grid; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+@media (min-width: 768px) { .pillars { grid-template-columns: repeat(2, 1fr); } .journey { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) { .pillars { grid-template-columns: repeat(4, 1fr); } }
+.pillars li, .journey li { padding: 24px 24px 24px 0; border-bottom: 1px solid var(--line); }
+.pillars p, .journey p { margin: 8px 0 0; color: var(--muted); line-height: 1.6; }
+.no { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 16px; border-radius: 50%; border: 1px solid var(--line-strong); font-size: .85rem; font-weight: 600; }
+.a-cta { background: var(--dark); color: var(--dark-ink); padding-block: 72px; }
+.a-cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.a-cta .t-h2 { max-width: 18ch; color: var(--dark-ink); }
+</style>

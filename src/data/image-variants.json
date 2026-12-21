@@ -1,0 +1,566 @@
+{
+ "/products/1911-gel-blaster-angle.jpg": {
+  "name": "1911-gel-blaster-angle",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/1911-gel-blaster-box-back.jpg": {
+  "name": "1911-gel-blaster-box-back",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/1911-gel-blaster-box-front.jpg": {
+  "name": "1911-gel-blaster-box-front",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/1911-gel-blaster-detail.jpg": {
+  "name": "1911-gel-blaster-detail",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/1911-gel-blaster-side.jpg": {
+  "name": "1911-gel-blaster-side",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/ai-desk-buddy.jpg": {
+  "name": "ai-desk-buddy",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/ai-robot-diy-kit.png": {
+  "name": "ai-robot-diy-kit",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/chassis-4wd.webp": {
+  "name": "chassis-4wd",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/d99s-defender.jpg": {
+  "name": "d99s-defender",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/dht11.webp": {
+  "name": "dht11",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/dht22.webp": {
+  "name": "dht22",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/droneair.webp": {
+  "name": "droneair",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/ds18b20-probe.webp": {
+  "name": "ds18b20-probe",
+  "widths": [
+   400
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/e88-arm-reference.jpg": {
+  "name": "e88-arm-reference",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/e88-battery-reference.jpg": {
+  "name": "e88-battery-reference",
+  "widths": [
+   400
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/e88-drone.jpg": {
+  "name": "e88-drone",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/e88-e99-k13-camera-reference.jpg": {
+  "name": "e88-e99-k13-camera-reference",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/e99-max.png": {
+  "name": "e99-max",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/esp32-30p-c.webp": {
+  "name": "esp32-30p-c",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/esp32-c3-mini.webp": {
+  "name": "esp32-c3-mini",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/esp32-s3-mini.webp": {
+  "name": "esp32-s3-mini",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/esun-pla-blk.webp": {
+  "name": "esun-pla-blk",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/esun-pla-gry.webp": {
+  "name": "esun-pla-gry",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/esun-pla-wht.webp": {
+  "name": "esun-pla-wht",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/hc-sr04.webp": {
+  "name": "hc-sr04",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/hot-wheels-four-card-holder-front.jpg": {
+  "name": "hot-wheels-four-card-holder-front",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/hot-wheels-four-card-holder-wall.jpg": {
+  "name": "hot-wheels-four-card-holder-wall",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/hot-wheels-rack-1.jpg": {
+  "name": "hot-wheels-rack-1",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/hot-wheels-rack-2.jpg": {
+  "name": "hot-wheels-rack-2",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.333,
+  "white": false
+ },
+ "/products/hot-wheels-rack-3.jpg": {
+  "name": "hot-wheels-rack-3",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/hot-wheels-rack-4.jpg": {
+  "name": "hot-wheels-rack-4",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.333,
+  "white": false
+ },
+ "/products/hot-wheels-rack-5.jpg": {
+  "name": "hot-wheels-rack-5",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/hot-wheels-rack-6.jpg": {
+  "name": "hot-wheels-rack-6",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/hot-wheels-rack-7.jpg": {
+  "name": "hot-wheels-rack-7",
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/hot-wheels-rack-8.jpg": {
+  "name": "hot-wheels-rack-8",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.333,
+  "white": false
+ },
+ "/products/hot-wheels-rack-9.jpg": {
+  "name": "hot-wheels-rack-9",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/hot-wheels-rack-main.jpg": {
+  "name": "hot-wheels-rack-main",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/ir-module.webp": {
+  "name": "ir-module",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/js39p.jpg": {
+  "name": "js39p",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/k13-max.jpg": {
+  "name": "k13-max",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/l298n.webp": {
+  "name": "l298n",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/mn82-t.jpg": {
+  "name": "mn82-t",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/mochi-black.webp": {
+  "name": "mochi-black",
+  "widths": [
+   480
+  ],
+  "ratio": 1.333,
+  "white": false
+ },
+ "/products/mochi-box.webp": {
+  "name": "mochi-box",
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/mochi-dashboard.webp": {
+  "name": "mochi-dashboard",
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/mochi-diy.webp": {
+  "name": "mochi-diy",
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/mochi-hand.webp": {
+  "name": "mochi-hand",
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/mochi-lineup.webp": {
+  "name": "mochi-lineup",
+  "widths": [
+   480
+  ],
+  "ratio": 1.333,
+  "white": false
+ },
+ "/products/mochi-packed.webp": {
+  "name": "mochi-packed",
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/nano-c.webp": {
+  "name": "nano-c",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/oled-096-blu.webp": {
+  "name": "oled-096-blu",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/oled-13-wht.webp": {
+  "name": "oled-13-wht",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/pir-module.webp": {
+  "name": "pir-module",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/rack-132-black.webp": {
+  "name": "rack-132-black",
+  "widths": [
+   480
+  ],
+  "ratio": 0.563,
+  "white": false
+ },
+ "/products/rack-132-display.webp": {
+  "name": "rack-132-display",
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/rack-132-green.webp": {
+  "name": "rack-132-green",
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/rc-climber-4wd-reference.jpg": {
+  "name": "rc-climber-4wd-reference",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1.5,
+  "white": true
+ },
+ "/products/rc-crawler-2wd-reference.jpg": {
+  "name": "rc-crawler-2wd-reference",
+  "widths": [
+   480
+  ],
+  "ratio": 1.07,
+  "white": true
+ },
+ "/products/s119-battery-reference.jpg": {
+  "name": "s119-battery-reference",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/skeleton-pack.webp": {
+  "name": "skeleton-pack",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/smoke-rc-car-2wd-box.jpg": {
+  "name": "smoke-rc-car-2wd-box",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/smoke-rc-car-2wd-front.jpg": {
+  "name": "smoke-rc-car-2wd-front",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/smoke-rc-car-2wd-rear.jpg": {
+  "name": "smoke-rc-car-2wd-rear",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/smoke-rc-car-2wd-top.jpg": {
+  "name": "smoke-rc-car-2wd-top",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
+ "/products/stm32-blue.webp": {
+  "name": "stm32-blue",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/stm32-f411-blk.webp": {
+  "name": "stm32-f411-blk",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/ttp223.webp": {
+  "name": "ttp223",
+  "widths": [
+   480
+  ],
+  "ratio": 1,
+  "white": true
+ }
+}

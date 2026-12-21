@@ -2,6 +2,7 @@ import { inventoryMiddleware } from './inventory.ts'
 import { createServer } from 'node:http'
 import { createReadStream } from 'node:fs'
 import { readFile, stat } from 'node:fs/promises'
+import { brotliCompressSync, gzipSync, constants as zlibConstants } from 'node:zlib'
 import { resolve, extname, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { checkoutMiddleware } from './oms-checkout.ts'
@@ -11,6 +12,11 @@ import { accountMiddleware } from './customer-account.ts'
 import { loadCatalog, seoFor, sitemap, robotsText, ORIGIN, injectHead } from './seo.mjs'
 
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.ico':'image/x-icon','.woff2':'font/woff2'}
+// Text responses are compressed (Brotli, else gzip). Static files are compressed once and cached by mtime.
+const compressible=/^(text\/|application\/(javascript|json|xml|manifest\+json)|image\/svg\+xml)/
+const encodingFor=req=>{const accept=String(req.headers['accept-encoding']||'');return /\bbr\b/.test(accept)?'br':/\bgzip\b/.test(accept)?'gzip':''}
+const compress=(buffer,encoding)=>encoding==='br'?brotliCompressSync(buffer,{params:{[zlibConstants.BROTLI_PARAM_QUALITY]:5,[zlibConstants.BROTLI_PARAM_SIZE_HINT]:buffer.length}}):gzipSync(buffer,{level:6})
+const compressedCache=new Map()
 export function createStore(env, directory=resolve('dist')) {
   const inventory=inventoryMiddleware(env), checkout=checkoutMiddleware(env), account=accountMiddleware(env), analytics=analyticsMiddleware(env)
   const root=resolve(directory)
@@ -57,10 +63,21 @@ export function createStore(env, directory=resolve('dist')) {
         html=injectHead(html.replace(/<meta[^>]+data-seo[^>]*>/g,'').replace(/<link rel="canonical"[^>]*>/g,'').replace(/<script id="product-schema".*?<\/script>/s,''),seo)
         res.statusCode=seo.status;res.setHeader('Content-Type','text/html; charset=utf-8');res.setHeader('Cache-Control','no-cache')
         if(seo.robots.startsWith('noindex'))res.setHeader('X-Robots-Tag','noindex, follow')
+        const htmlEncoding=encodingFor(req);res.setHeader('Vary','Accept-Encoding')
+        if(htmlEncoding&&req.method!=='HEAD'){const body=compress(Buffer.from(html),htmlEncoding);res.setHeader('Content-Encoding',htmlEncoding);res.setHeader('Content-Length',body.length);return res.end(body)}
         res.setHeader('Content-Length',Buffer.byteLength(html));return res.end(req.method==='HEAD'?undefined:html)
       }
       res.setHeader('Content-Type',types[extname(path)]||'application/octet-stream')
       res.setHeader('Cache-Control',path.includes(`${sep}assets${sep}`)?'public, max-age=31536000, immutable':'no-cache')
+      const type=types[extname(path)]||'',encoding=encodingFor(req)
+      if(compressible.test(type)&&encoding&&!req.headers.range&&info.size>1024){
+        res.setHeader('Vary','Accept-Encoding')
+        const cacheKey=path+'|'+encoding,cached=compressedCache.get(cacheKey)
+        let body=cached?.mtime===info.mtimeMs?cached.body:null
+        if(!body){body=compress(await readFile(path),encoding);compressedCache.set(cacheKey,{mtime:info.mtimeMs,body})}
+        res.setHeader('Content-Encoding',encoding);res.setHeader('Content-Length',body.length)
+        return res.end(req.method==='HEAD'?undefined:body)
+      }
       res.setHeader('Accept-Ranges','bytes')
       let start=0,end=info.size-1
       if(req.headers.range) {

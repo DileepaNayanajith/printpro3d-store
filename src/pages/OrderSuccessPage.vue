@@ -1,53 +1,64 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { ArrowRightIcon, CheckIcon, ClockIcon, HomeIcon, ShoppingBagIcon } from '@heroicons/vue/24/outline'
+import { WHATSAPP_DISPLAY, formatLKR, whatsappLink } from '../lib/store-config'
 
 const router = useRouter()
 let orderReference = ''
 let payment = ''
-try { const receipt=JSON.parse(sessionStorage.getItem('oms-order-receipt') || 'null'); orderReference=receipt?.reference || ''; payment=receipt?.payment || '' } catch {}
-const paymentLink='https://wa.me/94721272082?text='+encodeURIComponent(`Hello PRINTPRO3D, my order ID is ${orderReference}. I selected bank deposit. I am sending my payment slip for verification.`)
+let total = 0
+try { const receipt = JSON.parse(sessionStorage.getItem('oms-order-receipt') || 'null'); orderReference = receipt?.reference || ''; payment = receipt?.payment || ''; total = Number(receipt?.total) || 0 } catch {}
+const paymentLink = whatsappLink(`Hello PRINTPRO3D, my order ID is ${orderReference}. I selected bank deposit. I am sending my payment slip for verification.`)
 if (!orderReference) router.replace('/cart')
+const steps = payment === 'bank'
+  ? ['Send your payment slip on WhatsApp with your order ID.', 'We verify the payment and confirm your order.', 'Your order is packed and sent with islandwide delivery.']
+  : ['We review your order and call or message you to confirm.', 'Your order is packed and handed to the courier.', 'Pay cash when the parcel arrives.']
 </script>
 
 <template>
-  <div class="relative isolate min-h-[calc(100vh-5rem)] overflow-hidden bg-slate-50 px-5 py-16 text-slate-900 sm:px-8">
-    <div class="absolute left-1/2 top-0 -z-10 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-100/10 blur-3xl"></div>
-    <div class="mx-auto max-w-3xl text-center" data-aos="zoom-in">
-      <div class="mx-auto grid h-24 w-24 place-items-center rounded-full border border-cyan-400/30 bg-blue-100/10 shadow-2xl shadow-cyan-400/10">
-        <div class="grid h-16 w-16 place-items-center rounded-full bg-blue-100 text-slate-950"><CheckIcon class="h-9 w-9 stroke-[3]" /></div>
-      </div>
-      <p class="section-kicker mt-9">Order received</p>
-      <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-6xl">Thank you for your order!</h1>
-      <p class="mx-auto mt-5 max-w-xl text-lg leading-8 text-slate-600">Your order has been received. Our team will contact you shortly to confirm the order and delivery details.</p>
+  <div class="done wrap">
+    <div class="done-inner">
+      <svg class="done-mark" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m17 29 7 7 15-16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 class="t-h1 mt-6">Order received</h1>
+      <p class="t-lead mt-3">Thank you. Our team will contact you to confirm the order and delivery details.</p>
 
-      <div class="mx-auto mt-9 max-w-md rounded-2xl border border-slate-200 bg-white p-5">
-        <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Order reference</p>
-        <p class="mt-2 text-xl font-black tracking-wider text-blue-600">{{ orderReference }}</p>
-      </div>
+      <dl class="receipt">
+        <div><dt>Order reference</dt><dd class="ref tabular">{{ orderReference }}</dd></div>
+        <div v-if="total"><dt>Total</dt><dd class="tabular">{{ formatLKR(total) }}</dd></div>
+        <div><dt>Payment</dt><dd>{{ payment === 'bank' ? 'Bank deposit' : 'Cash on delivery' }}</dd></div>
+      </dl>
 
-      <div v-if="payment === 'bank'" class="mt-8 rounded-2xl border border-cyan-400/30 bg-blue-100/10 p-6 text-left">
-        <h2 class="text-xl font-bold">Send your payment slip</h2>
-        <p class="mt-3 leading-7">Please send your order ID <strong>{{ orderReference }}</strong> and payment slip to WhatsApp <strong>0721272082</strong>. Cash on delivery is Rs. 0. Your order will be dispatched after we verify payment.</p>
-        <a :href="paymentLink" target="_blank" rel="noopener noreferrer" class="primary-button mt-5">Send payment slip on WhatsApp</a>
-        <p class="mt-3 text-sm text-slate-600">Attach the slip photo in WhatsApp, then press Send.</p>
-      </div>
-      <router-link to="/account" class="mt-6 inline-block text-blue-600 underline">My orders & tracking</router-link>
-      <div class="mt-10 grid gap-4 text-left sm:grid-cols-2">
-        <div class="flex gap-4 rounded-3xl border border-slate-200 bg-white p-6">
-          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-100/10 text-blue-600"><ClockIcon class="h-6 w-6" /></span>
-          <div><h2 class="font-bold">What happens next?</h2><p class="mt-2 text-sm leading-6 text-slate-600">We’ll review your order and contact you to confirm availability and delivery.</p></div>
-        </div>
-        <div class="flex gap-4 rounded-3xl border border-slate-200 bg-white p-6">
-          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-100/10 text-blue-600"><ShoppingBagIcon class="h-6 w-6" /></span>
-          <div><h2 class="font-bold">Keep this reference</h2><p class="mt-2 text-sm leading-6 text-slate-600">Use your order reference if you need to ask our team about this order.</p></div>
-        </div>
-      </div>
+      <section v-if="payment === 'bank'" class="slip" aria-labelledby="slip-title">
+        <h2 id="slip-title" class="t-h3">Send your payment slip</h2>
+        <p class="mt-2">Send order ID <strong>{{ orderReference }}</strong> and your payment slip to WhatsApp <strong>{{ WHATSAPP_DISPLAY }}</strong>. We dispatch after we verify the payment.</p>
+        <a :href="paymentLink" target="_blank" rel="noopener noreferrer" class="btn btn-accent mt-4">Send payment slip on WhatsApp</a>
+        <p class="t-small t-muted mt-3">Attach the slip photo in WhatsApp, then press Send.</p>
+      </section>
 
-      <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-        <router-link to="/products" class="primary-button">Continue shopping <ArrowRightIcon class="h-5 w-5" /></router-link>
-        <router-link to="/" class="secondary-button"><HomeIcon class="h-5 w-5" /> Back to home</router-link>
+      <section class="next" aria-labelledby="next-title">
+        <h2 id="next-title" class="t-h3">What happens next</h2>
+        <ol><li v-for="step in steps" :key="step">{{ step }}</li></ol>
+      </section>
+
+      <div class="mt-10 flex flex-wrap gap-2">
+        <router-link to="/products" class="btn btn-ink">Continue shopping</router-link>
+        <router-link to="/account" class="btn btn-line">My orders and tracking</router-link>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.done { padding-block: clamp(48px, 8vw, 96px); }
+.done-inner { max-width: 640px; }
+.done-mark { width: 56px; height: 56px; color: var(--accent); }
+.receipt { margin: 32px 0 0; border-top: 1px solid var(--line); }
+.receipt div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.receipt dt { color: var(--muted); }
+.receipt dd { margin: 0; font-weight: 550; }
+.ref { font-size: 1.1rem; letter-spacing: .02em; }
+.slip { margin-top: 32px; padding: 20px; border-left: 2px solid var(--accent); background: var(--surface); }
+.next { margin-top: 40px; }
+.next ol { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: s; }
+.next li { counter-increment: s; position: relative; padding: 12px 0 12px 40px; border-top: 1px solid var(--line); line-height: 1.5; }
+.next li::before { content: counter(s); position: absolute; left: 0; top: 12px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); font-size: .8rem; font-weight: 600; }
+</style>

@@ -1,2 +1,16 @@
-<script setup lang="ts">import { ArrowLeftIcon, HomeIcon } from '@heroicons/vue/24/outline'</script>
-<template><div class="grid min-h-[calc(100vh-5rem)] place-items-center bg-slate-50 px-5 py-20 text-center text-slate-900"><div><p class="text-[8rem] font-black leading-none text-blue-600/20 sm:text-[12rem]">404</p><p class="section-kicker -mt-6">Page not found</p><h1 class="mt-4 text-4xl font-black sm:text-5xl">Looks like this page flew away.</h1><p class="mx-auto mt-5 max-w-lg text-lg leading-8 text-slate-600">The page may have moved or the address may be incorrect.</p><div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row"><router-link to="/" class="primary-button"><HomeIcon class="h-5 w-5" /> Back home</router-link><router-link to="/products" class="secondary-button"><ArrowLeftIcon class="h-5 w-5" /> Browse products</router-link></div></div></div></template>
+<script setup lang="ts">
+import SearchBox from '../components/SearchBox.vue'
+</script>
+<template>
+  <div class="nf wrap">
+    <p class="nf-code tabular" aria-hidden="true">404</p>
+    <h1 class="t-h1">This page doesn’t exist</h1>
+    <p class="t-lead mt-3 max-w-md">The link may be old or mistyped. Search the store or head back to the shop.</p>
+    <div class="mt-6 max-w-md"><SearchBox id="nf-search" /></div>
+    <div class="mt-6 flex flex-wrap gap-2"><router-link to="/products" class="btn btn-ink">Shop products</router-link><router-link to="/" class="btn btn-line">Home</router-link></div>
+  </div>
+</template>
+<style scoped>
+.nf { padding-block: clamp(56px, 10vw, 128px); }
+.nf-code { margin: 0 0 8px; font-size: .9rem; font-weight: 600; color: var(--accent-ink); }
+</style>

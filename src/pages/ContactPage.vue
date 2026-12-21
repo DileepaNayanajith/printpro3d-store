@@ -1,18 +1,60 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { ChatBubbleLeftRightIcon, CheckCircleIcon, ClockIcon, PaperAirplaneIcon } from '@heroicons/vue/24/outline'
 import { useToast } from 'vue-toastification'
+import { trackWhatsapp } from '../lib/ga4'
+import { openSupportChat } from '../lib/support'
+import { COD_DELIVERY_FEE, WHATSAPP_DISPLAY, formatLKR, whatsappLink } from '../lib/store-config'
+
+// The store has no email backend, so the form prepares a WhatsApp message the customer sends themselves.
 const toast = useToast()
-const form = reactive({ name: '', email: '', subject: '', message: '' })
-const openLiveChat = () => document.querySelector<HTMLButtonElement>('[aria-label="Open live chat"]')?.click()
-const submit = () => { toast.info('Demo inquiry prepared — connect a backend to send it.'); form.name = ''; form.email = ''; form.subject = ''; form.message = '' }
+const topics = ['A product question', 'An order I placed', 'A custom 3D print', 'Warranty or return', 'Something else']
+const form = reactive({ name: '', topic: topics[0]!, order: '', message: '' })
+const submit = () => {
+  const text = [`Hello PRINTPRO3D, this is ${form.name.trim()}.`, `Topic: ${form.topic}`, ...(form.order.trim() ? [`Order reference: ${form.order.trim()}`] : []), '', form.message.trim()].join('\n')
+  trackWhatsapp('whatsapp_contact', 'contact_form')
+  window.open(whatsappLink(text), '_blank', 'noopener,noreferrer')
+  toast.success('Opening your message in WhatsApp')
+}
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 px-5 py-16 text-slate-900 sm:px-8"><div class="mx-auto max-w-7xl"><div class="max-w-3xl"><p class="section-kicker">We’re here to help</p><h1 class="section-title">Contact & Support</h1><p class="mt-5 text-lg leading-8 text-slate-600">Questions about products, delivery or an order? Start with live chat or prepare an inquiry below.</p></div>
-    <div class="mt-10 grid items-start gap-8 lg:grid-cols-[0.7fr_1.3fr]">
-      <div class="space-y-4"><button @click="openLiveChat" class="glass-card flex w-full items-start gap-4 text-left"><ChatBubbleLeftRightIcon class="h-7 w-7 shrink-0 text-blue-600" /><div><h2 class="font-black">Live chat</h2><p class="mt-2 text-sm leading-6 text-slate-600">Get quick answers about products, stock and delivery.</p><span class="mt-4 inline-flex items-center gap-2 text-xs font-bold text-emerald-700"><span class="h-2 w-2 rounded-full bg-emerald-400"></span> Online now</span></div></button><div class="glass-card flex items-start gap-4"><ClockIcon class="h-7 w-7 shrink-0 text-blue-600" /><div><h2 class="font-black">Response time</h2><p class="mt-2 text-sm leading-6 text-slate-600">Order requests are reviewed and confirmed by the PRINTPRO3D team.</p></div></div><div class="glass-card flex items-start gap-4"><CheckCircleIcon class="h-7 w-7 shrink-0 text-blue-600" /><div><h2 class="font-black">Warranty support</h2><p class="mt-2 text-sm leading-6 text-slate-600">Keep your receipt, order reference and product packaging.</p><router-link to="/warranty" class="mt-3 inline-block text-sm font-bold text-blue-600">View warranty policy →</router-link></div></div></div>
-      <form class="rounded-[2rem] border border-slate-200 bg-white p-6 sm:p-8" @submit.prevent="submit"><h2 class="text-2xl font-black">Send an inquiry</h2><p class="mt-2 text-sm text-slate-500">Frontend demonstration form</p><div class="mt-7 grid gap-5 sm:grid-cols-2"><label class="field-label">Your name *<input v-model="form.name" required class="contact-field" placeholder="Full name" /></label><label class="field-label">Email *<input v-model="form.email" required type="email" class="contact-field" placeholder="you@example.com" /></label><label class="field-label sm:col-span-2">Subject *<input v-model="form.subject" required class="contact-field" placeholder="How can we help?" /></label><label class="field-label sm:col-span-2">Message *<textarea v-model="form.message" required rows="6" class="contact-field resize-none" placeholder="Tell us more..."></textarea></label></div><button class="primary-button mt-6 w-full" type="submit"><PaperAirplaneIcon class="h-5 w-5" /> Prepare inquiry</button></form>
-    </div></div></div>
+  <div class="contact wrap">
+    <header class="c-head">
+      <h1 class="t-h1">Contact and support</h1>
+      <p class="t-lead mt-4 max-w-xl">The fastest way to reach the PRINTPRO3D team is WhatsApp. Write your message here and we open it in WhatsApp for you to send.</p>
+    </header>
+    <div class="c-grid">
+      <form class="c-form" @submit.prevent="submit">
+        <label class="field">Your name<input v-model="form.name" required autocomplete="name" class="input" /></label>
+        <label class="field">What is it about?<select v-model="form.topic" class="input"><option v-for="t in topics" :key="t">{{ t }}</option></select></label>
+        <label v-if="form.topic === 'An order I placed' || form.topic === 'Warranty or return'" class="field">Order reference <span class="t-muted font-normal">(optional)</span><input v-model="form.order" class="input" placeholder="For example WEB-1234" /></label>
+        <label class="field">Message<textarea v-model="form.message" required rows="6" maxlength="2000" class="input resize-none" placeholder="Tell us what you need"></textarea></label>
+        <button type="submit" class="btn btn-ink btn-lg">Continue in WhatsApp</button>
+        <p class="t-small t-muted">WhatsApp opens with your message filled in. Nothing is sent until you press Send there.</p>
+      </form>
+      <aside class="c-side">
+        <dl>
+          <div><dt>WhatsApp</dt><dd><a :href="whatsappLink()" target="_blank" rel="noopener noreferrer">{{ WHATSAPP_DISPLAY }}</a></dd></div>
+          <div><dt>Delivery</dt><dd>Islandwide. Cash on delivery {{ formatLKR(COD_DELIVERY_FEE) }}, bank deposit free.</dd></div>
+          <div><dt>Orders and tracking</dt><dd><router-link to="/account">Your account</router-link></dd></div>
+          <div><dt>Warranty</dt><dd>Keep your receipt, order reference and packaging. <router-link to="/warranty">Read the policy</router-link></dd></div>
+          <div><dt>Quick answers</dt><dd><button type="button" @click="openSupportChat">Open the help panel</button></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
 </template>
-<style scoped>.field-label{display:flex;flex-direction:column;gap:.6rem;color:#cbd5e1;font-size:.875rem;font-weight:700}.contact-field{width:100%;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:#0f172a;padding:.9rem 1rem;color:white;outline:none}.contact-field:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.1)}.contact-field::placeholder{color:#475569}</style>
+
+<style scoped>
+.contact { padding-block: 32px 96px; }
+.c-head { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.c-grid { display: grid; gap: 40px; padding-top: 32px; }
+@media (min-width: 1024px) { .c-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 72px; } }
+.c-form { display: grid; gap: 18px; align-content: start; max-width: 620px; }
+.c-side dl { margin: 0; border-top: 1px solid var(--line); }
+.c-side div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.c-side dt { font-size: .8125rem; color: var(--muted); }
+.c-side dd { margin: 4px 0 0; font-size: 1rem; line-height: 1.5; }
+.c-side :is(a, button) { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.c-side :is(a, button):hover { text-decoration-color: var(--accent); }
+</style>

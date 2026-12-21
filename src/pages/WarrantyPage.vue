@@ -2,25 +2,73 @@
 import { CheckCircleIcon, ExclamationTriangleIcon, ShieldCheckIcon } from '@heroicons/vue/24/outline'
 const covered = ['Manufacturing defects under normal intended use', 'Electrical or electronic faults not caused by misuse', 'Items that do not reasonably match the confirmed product', 'Additional manufacturer coverage stated with the product']
 const notCovered = ['Crash, impact, water, heat or accidental damage', 'Incorrect charging, unsafe use or failure to follow the manual', 'Unauthorised repairs, modifications or opened components', 'Normal wear, cosmetic marks or damage after delivery']
-const openLiveChat = () => document.querySelector<HTMLButtonElement>('[aria-label="Open live chat"]')?.click()
+import { openSupportChat as openLiveChat } from '../lib/support'
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-50 px-5 py-16 text-slate-900 sm:px-8">
-    <div class="mx-auto max-w-5xl">
-      <div class="max-w-3xl"><p class="section-kicker">Customer protection</p><h1 class="section-title">Warranty Policy</h1><p class="mt-5 text-lg leading-8 text-slate-600">Our electronic products include a minimum six-month guarantee from the date of sale or receipt, subject to applicable law and the conditions below. A product may include longer manufacturer coverage where stated.</p></div>
+  <div class="wrap policy">
+    <header class="policy-head">
+      <p class="section-kicker">Customer protection</p>
+      <h1 class="t-h1">Warranty policy</h1>
+      <p class="t-lead mt-4">Our electronic products include a minimum six-month guarantee from the date of sale or receipt, subject to applicable law and the conditions below. A product may include longer manufacturer coverage where stated.</p>
+    </header>
 
-      <div class="mt-10 flex gap-4 rounded-3xl border border-cyan-400/20 bg-blue-100/10 p-6 sm:p-8"><ShieldCheckIcon class="h-9 w-9 shrink-0 text-blue-600" /><div><h2 class="text-xl font-black">Minimum 6-month guarantee</h2><p class="mt-2 leading-7 text-cyan-100/80">Keep your receipt, order reference, packaging and supplied accessories. These help us assess and resolve a warranty request quickly.</p></div></div>
-
-      <div class="mt-8 grid gap-6 lg:grid-cols-2">
-        <section class="rounded-3xl border border-emerald-400/20 bg-emerald-400/[0.06] p-6 sm:p-8"><h2 class="text-xl font-black text-emerald-700">What is covered</h2><ul class="mt-6 space-y-4"><li v-for="item in covered" :key="item" class="flex gap-3 text-slate-600"><CheckCircleIcon class="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" /><span>{{ item }}</span></li></ul></section>
-        <section class="rounded-3xl border border-amber-400/20 bg-amber-400/[0.05] p-6 sm:p-8"><h2 class="text-xl font-black text-amber-400">What is normally not covered</h2><ul class="mt-6 space-y-4"><li v-for="item in notCovered" :key="item" class="flex gap-3 text-slate-600"><ExclamationTriangleIcon class="mt-0.5 h-5 w-5 shrink-0 text-amber-400" /><span>{{ item }}</span></li></ul></section>
+    <div class="guarantee">
+      <ShieldCheckIcon class="h-7 w-7 shrink-0" aria-hidden="true" />
+      <div>
+        <h2 class="t-h3">Minimum 6-month guarantee</h2>
+        <p class="t-muted mt-1">Keep your receipt, order reference, packaging and supplied accessories. These help us assess and resolve a warranty request quickly.</p>
       </div>
+    </div>
 
-      <section class="mt-8 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8"><h2 class="text-xl font-black">How to make a warranty request</h2><ol class="mt-6 grid gap-4 sm:grid-cols-3"><li class="rounded-2xl bg-white p-5"><span class="text-xs font-black text-blue-600">STEP 01</span><p class="mt-2 text-sm leading-6 text-slate-600">Contact us promptly with the order reference and a description of the issue.</p></li><li class="rounded-2xl bg-white p-5"><span class="text-xs font-black text-blue-600">STEP 02</span><p class="mt-2 text-sm leading-6 text-slate-600">Provide clear photos or video and retain all included parts and packaging.</p></li><li class="rounded-2xl bg-white p-5"><span class="text-xs font-black text-blue-600">STEP 03</span><p class="mt-2 text-sm leading-6 text-slate-600">Allow the item to be inspected before repair, replacement or another remedy is confirmed.</p></li></ol></section>
+    <div class="cover-grid">
+      <section class="cover">
+        <h2 class="t-h3">What is covered</h2>
+        <ul><li v-for="item in covered" :key="item"><CheckCircleIcon class="ico ok" aria-hidden="true" /><span>{{ item }}</span></li></ul>
+      </section>
+      <section class="cover">
+        <h2 class="t-h3">What is normally not covered</h2>
+        <ul><li v-for="item in notCovered" :key="item"><ExclamationTriangleIcon class="ico warn" aria-hidden="true" /><span>{{ item }}</span></li></ul>
+      </section>
+    </div>
 
-      <section class="mt-8 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8"><h2 class="text-xl font-black">Assessment and remedy</h2><p class="mt-3 leading-7 text-slate-600">After assessment, an appropriate repair, replacement, refund or other remedy will be offered where the claim is valid and as required by applicable law. This policy does not reduce any mandatory consumer rights.</p></section>
-      <div class="mt-10 flex flex-wrap gap-3"><button class="primary-button" @click="openLiveChat">Start warranty chat</button><router-link to="/terms" class="secondary-button">Read terms</router-link></div>
+    <section class="block">
+      <h2 class="t-h3">How to make a warranty request</h2>
+      <ol class="steps">
+        <li><span class="step-n tabular">1</span><p>Contact us promptly with the order reference and a description of the issue.</p></li>
+        <li><span class="step-n tabular">2</span><p>Provide clear photos or video and retain all included parts and packaging.</p></li>
+        <li><span class="step-n tabular">3</span><p>Allow the item to be inspected before repair, replacement or another remedy is confirmed.</p></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <h2 class="t-h3">Assessment and remedy</h2>
+      <p class="t-muted mt-2">After assessment, an appropriate repair, replacement, refund or other remedy will be offered where the claim is valid and as required by applicable law. This policy does not reduce any mandatory consumer rights.</p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-ink" @click="openLiveChat">Start a warranty request</button>
+      <router-link to="/terms" class="btn btn-line">Read terms</router-link>
     </div>
   </div>
 </template>
+
+<style scoped>
+.policy { max-width: 920px; padding-block: 56px 88px; }
+.policy-head { max-width: 680px; }
+.guarantee { display: flex; gap: 16px; margin-top: 40px; padding: 24px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-m); background: var(--surface); color: var(--ink); }
+.cover-grid { display: grid; gap: 16px; margin-top: 16px; }
+@media (min-width: 768px) { .cover-grid { grid-template-columns: 1fr 1fr; } }
+.cover, .block { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--surface); }
+.block { margin-top: 16px; }
+.cover ul { margin-top: 16px; display: grid; gap: 12px; }
+.cover li { display: flex; gap: 10px; color: var(--ink-2); line-height: 1.5; }
+.ico { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+.ok { color: var(--success); }
+.warn { color: var(--accent-ink); }
+.steps { margin-top: 16px; display: grid; gap: 16px; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { display: flex; gap: 12px; color: var(--ink-2); line-height: 1.5; }
+.step-n { width: 26px; height: 26px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 13px; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+</style>
