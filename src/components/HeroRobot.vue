@@ -19,9 +19,9 @@ const onVisibility = () => handle?.setActive(!document.hidden && visible)
 let visible = true
 
 onMounted(() => {
-  if (!stage.value || !canRender()) return
+  if (!stage.value) return
   const start = async () => {
-    if (cancelled || !stage.value) return
+    if (cancelled || !stage.value || !canRender()) return
     try {
       const { mountHeroRobot } = await import('../lib/hero-robot')
       if (cancelled || !stage.value) return

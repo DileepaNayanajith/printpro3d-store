@@ -1,10 +1,15 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import variants from '../data/image-variants.json'
 
 // Serves resized WebP copies (see scripts/optimize-images.mjs) and keeps the original path as fallback.
 const props = withDefaults(defineProps<{ src: string; alt: string; eager?: boolean; sizes?: string }>(), { sizes: '(max-width: 640px) 50vw, (max-width: 1200px) 33vw, 360px' })
 const failed = ref(false)
+const image = ref<HTMLImageElement>()
+// An eager image can fail before Vue attaches the error handler.
+onMounted(() => {
+  if (image.value?.complete && !image.value.naturalWidth) failed.value = true
+})
 watch(() => props.src, () => { failed.value = false })
 type Variant = { name: string; widths: number[]; ratio: number; white: boolean }
 const variant = computed(() => failed.value ? undefined : (variants as Record<string, Variant>)[props.src])
@@ -14,8 +19,8 @@ const photo = computed(() => variant.value && !variant.value.white ? 'scene' : '
 </script>
 
 <template>
-  <img
-    :src="failed ? '/products/image-unavailable.svg' : src" :srcset="srcset" :sizes="srcset ? sizes : undefined"
+  <img ref="image"
+    :src="failed ? '/brand/photo-unavailable.svg' : src" :srcset="srcset" :sizes="srcset ? sizes : undefined"
     :alt="failed && alt ? `${alt} — photo unavailable` : alt" :data-photo="photo"
     :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? 'high' : 'auto'" decoding="async" @error="failed = true"
   />

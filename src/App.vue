@@ -39,7 +39,7 @@ const toggleMobileSearch = async () => {
   if (mobileSearchOpen.value) { await nextTick(); mobileSearch.value?.focus() }
 }
 
-onMounted(() => { cart.loadCart(); wishlist.loadWishlist(); compare.load() })
+onMounted(() => { theme.restore(); cart.loadCart(); wishlist.loadWishlist(); compare.load() })
 watch(() => route.fullPath, () => {
   closeMenu()
   mobileSearchOpen.value = false

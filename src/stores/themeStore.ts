@@ -8,8 +8,9 @@ const savedTheme = (): Theme => {
 }
 
 export const useThemeStore = defineStore('theme', {
-  state: () => ({ theme: savedTheme() }),
+  state: () => ({ theme: 'light' as Theme }),
   actions: {
+    restore() { this.theme = savedTheme() },
     toggle() {
       this.theme = this.theme === 'light' ? 'dark' : 'light'
       try { localStorage.setItem(storageKey, this.theme) } catch { /* Theme still works when storage is unavailable. */ }

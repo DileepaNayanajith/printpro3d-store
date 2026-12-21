@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <g fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round">
+    <path d="M96 55l24-12 24 12v28l-24 12-24-12zM96 55l24 12 24-12m-24 12v28"/>
+  </g>
+  <text x="120" y="120" text-anchor="middle" font-family="sans-serif" font-size="13">Photo unavailable</text>
+</svg>

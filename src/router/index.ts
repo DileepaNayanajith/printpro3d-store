@@ -2,18 +2,18 @@ import { createRouter, createWebHistory, createMemoryHistory } from 'vue-router'
 import HomePage from '../pages/HomePage.vue'
 import ProductsPage from '../pages/ProductsPage.vue'
 import ProductDetailsPage from '../pages/ProductDetailsPage.vue'
-import CartPage from '../pages/CartPage.vue'
-import CheckoutPage from '../pages/CheckoutPage.vue'
-import OrderSuccessPage from '../pages/OrderSuccessPage.vue'
-import WishlistPage from '../pages/WishlistPage.vue'
-import AboutPage from '../pages/AboutPage.vue'
-import TermsPage from '../pages/TermsPage.vue'
-import WarrantyPage from '../pages/WarrantyPage.vue'
-import ComparePage from '../pages/ComparePage.vue'
-import ContactPage from '../pages/ContactPage.vue'
+const CartPage = () => import('../pages/CartPage.vue')
+const CheckoutPage = () => import('../pages/CheckoutPage.vue')
+const OrderSuccessPage = () => import('../pages/OrderSuccessPage.vue')
+const WishlistPage = () => import('../pages/WishlistPage.vue')
+const AboutPage = () => import('../pages/AboutPage.vue')
+const TermsPage = () => import('../pages/TermsPage.vue')
+const WarrantyPage = () => import('../pages/WarrantyPage.vue')
+const ComparePage = () => import('../pages/ComparePage.vue')
+const ContactPage = () => import('../pages/ContactPage.vue')
 import NotFoundPage from '../pages/NotFoundPage.vue'
-import AdminPage from '../pages/AdminPage.vue'
-import AdminLoginPage from '../pages/AdminLoginPage.vue'
+const AdminPage = () => import('../pages/AdminPage.vue')
+const AdminLoginPage = () => import('../pages/AdminLoginPage.vue')
 
 export function createStoreRouter(server=false) {
 const router = createRouter({
@@ -91,6 +91,7 @@ const router = createRouter({
 
 router.beforeEach((to) => {
   if (server) return
+  if (!to.meta.requiresAdmin && to.path !== '/admin/login') return
   const isAdmin = localStorage.getItem('printpro3d_admin_session') === 'authenticated'
   if (to.meta.requiresAdmin && !isAdmin) return { path: '/admin/login', query: { redirect: to.fullPath } }
   if (to.path === '/admin/login' && isAdmin) return '/admin'

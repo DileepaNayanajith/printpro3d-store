@@ -41,13 +41,11 @@ this.saveWishlist()
   )
 },
 
-loadWishlist() {
-  const savedWishlist =
-    localStorage.getItem('wishlist')
-
-  if (savedWishlist) {
-    this.items = JSON.parse(savedWishlist)
-  }
-},
+    loadWishlist() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('wishlist') || '[]')
+        this.items = Array.isArray(saved) ? saved.filter(item => item && Number.isInteger(item.id)) : []
+      } catch { this.items = [] }
+    },
   },
 })

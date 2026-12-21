@@ -130,7 +130,7 @@ watch(() => route.fullPath, () => filterDrawer.value?.close())
           </div>
 
           <div v-if="filtered.length" class="grid-products">
-            <ProductCard v-for="(product, index) in filtered" :key="product.id" :product="product" :eager="index < 4" heading-level="h2" />
+            <ProductCard v-for="(product, index) in filtered" :key="product.id" :product="product" :eager="index < 2" heading-level="h2" />
           </div>
           <div v-else class="empty">
             <h2 class="t-h3">No products match</h2>

@@ -4,7 +4,10 @@ export const useCompareStore = defineStore('compare', {
   state: () => ({ items: [] as any[] }),
   actions: {
     load() {
-      try { this.items = JSON.parse(localStorage.getItem('compare') || '[]') } catch { this.items = [] }
+      try {
+        const saved = JSON.parse(localStorage.getItem('compare') || '[]')
+        this.items = Array.isArray(saved) ? saved.filter(item => item && Number.isInteger(item.id)) : []
+      } catch { this.items = [] }
     },
     toggle(product: any) {
       const exists = this.items.some(item => item.id === product.id)

@@ -26,6 +26,12 @@ const { toggleWishlist, toggleCompare, wishlist, compare } = useProductActions()
 
 const selectedColor = ref('')
 const selectedImage = ref('')
+const viewer = ref<HTMLDialogElement | null>(null)
+const viewing = ref(false)
+function openPhoto() {
+  viewing.value = true
+  viewer.value?.showModal()
+}
 const quantity = ref(1)
 const colorError = ref(false)
 const product = computed(() => productsData.value.find(item => item.id === Number(route.params.id)))
@@ -37,16 +43,31 @@ const selectedUnitPrice = computed(() => product.value ? unitPrice(product.value
 const relatedProducts = computed(() => productsData.value.filter(item => item.category === product.value?.category && item.id !== product.value?.id).slice(0, 4))
 // Browser-only history: shown after mount so prerendered markup hydrates cleanly.
 const mounted = ref(false)
-onMounted(() => { mounted.value = true })
+onMounted(() => {
+  recent.load()
+  if (product.value) recent.add(product.value)
+  mounted.value = true
+})
 const recentlyViewed = computed(() => mounted.value ? recent.items.filter(item => item.id !== product.value?.id).slice(0, 4) : [])
 const saved = computed(() => !!product.value && wishlist.isInWishlist(product.value.id))
 const ask = computed(() => product.value ? whatsappLink(`Hello PRINTPRO3D, I have a question about ${product.value.title} (SKU ${product.value.sku}).`) : '')
 
-recent.load()
-watch(product, value => { if (value) recent.add(value); selectedColor.value = ''; selectedImage.value = value?.thumbnail || ''; quantity.value = 1; colorError.value = false }, { immediate: true })
+watch(product, value => {
+  viewer.value?.close()
+  if (mounted.value && value) recent.add(value)
+  selectedColor.value = ''
+  selectedImage.value = value?.thumbnail || ''
+  quantity.value = 1
+  colorError.value = false
+}, { immediate: true })
 
 const chooseColor = (color: string) => { selectedColor.value = color; colorError.value = false; selectedImage.value = product.value?.colorImages?.[color as 'White' | 'Black' | 'Gray'] || product.value?.thumbnail || '' }
 const setQty = (value: number) => { quantity.value = Math.min(Math.max(1, Math.round(value) || 1), maxQty.value) }
+const updateQty = (event: Event) => {
+  const input = event.target as HTMLInputElement
+  setQty(input.valueAsNumber)
+  input.value = String(quantity.value)
+}
 const ready = () => {
   if (!product.value || soldOut.value) return false
   if (!validQuantity.value) { toast.warning('Please enter a valid whole-number quantity.'); return false }
@@ -65,6 +86,11 @@ onMounted(() => {
   observer = new IntersectionObserver(([entry]) => { showDock.value = !!entry && !entry.isIntersecting && entry.boundingClientRect.top < 0 })
   if (actions.value) observer.observe(actions.value)
 })
+watch(actions, (next, previous) => {
+  if (previous) observer?.unobserve(previous)
+  showDock.value = false
+  if (next) observer?.observe(next)
+})
 watch(showDock, value => document.documentElement.style.setProperty('--dock', value ? '76px' : '0px'))
 onBeforeUnmount(() => { observer?.disconnect(); document.documentElement.style.removeProperty('--dock') })
 </script>
@@ -80,7 +106,18 @@ onBeforeUnmount(() => { observer?.disconnect(); document.documentElement.style.r
 
       <section class="pdp-grid">
         <div class="gallery">
-          <div class="gallery-main"><ProductImage eager :src="selectedImage" :alt="product.title" sizes="(max-width: 1024px) 100vw, 55vw" class="gallery-img" /></div>
+          <button class="gallery-main" type="button" aria-haspopup="dialog" :aria-label="'Enlarge photo of ' + product.title" @click="openPhoto">
+            <ProductImage eager :src="selectedImage" :alt="product.title" sizes="(max-width: 1024px) 100vw, 55vw" class="gallery-img" />
+            <span class="photo-label t-small">Enlarge ↗</span>
+          </button>
+          <dialog ref="viewer" class="photo-viewer" :aria-label="product.title" @close="viewing = false">
+            <div class="photo-tools">
+              <button type="button" class="btn btn-line" autofocus @click="viewer?.close()">Close</button>
+            </div>
+            <div v-if="viewing" class="photo-scroll" tabindex="0" role="region" aria-label="Enlarged photo, scroll to explore">
+              <ProductImage eager :src="selectedImage" :alt="product.title" sizes="(max-width: 720px) 720px, 96vw" />
+            </div>
+          </dialog>
           <div v-if="gallery.length > 1" class="gallery-thumbs rail" role="group" aria-label="Product photos">
             <button v-for="(image, index) in gallery" :key="image" type="button" :aria-label="`Show photo ${index + 1} of ${gallery.length}`" :aria-pressed="selectedImage === image" :class="{ 'is-on': selectedImage === image }" @click="selectedImage = image">
               <ProductImage :src="image" alt="" sizes="80px" />
@@ -121,10 +158,13 @@ onBeforeUnmount(() => { observer?.disconnect(); document.documentElement.style.r
               <span id="qty-label" class="t-label">Quantity</span>
               <div class="stepper" role="group" aria-labelledby="qty-label">
                 <button type="button" aria-label="Decrease quantity" :disabled="soldOut || quantity <= 1" @click="setQty(quantity - 1)"><MinusIcon class="h-4 w-4" /></button>
-                <input :value="quantity" type="number" min="1" :max="maxQty" step="1" inputmode="numeric" aria-label="Quantity" :disabled="soldOut" class="tabular" @change="setQty(Number(($event.target as HTMLInputElement).value))" />
+                <input :value="quantity" type="number" min="1" :max="maxQty" step="1" inputmode="numeric" aria-label="Quantity" :disabled="soldOut" class="tabular" @change="updateQty" />
                 <button type="button" aria-label="Increase quantity" :disabled="soldOut || quantity >= maxQty" @click="setQty(quantity + 1)"><PlusIcon class="h-4 w-4" /></button>
               </div>
             </div>
+            <p v-if="quantity > 1 && validQuantity && !soldOut" class="t-small tabular" role="status">
+              Item subtotal · {{ quantity }} × {{ formatLKR(selectedUnitPrice) }} = <strong>{{ formatLKR(quantity * selectedUnitPrice) }}</strong>
+            </p>
             <p v-if="product.id === 8" class="t-small t-muted">10 slots per rack · Fits 1:64 cars · Combine more racks as your collection grows. Rack only: cars shown in the photos are not included.</p>
           </div>
 
@@ -164,9 +204,9 @@ onBeforeUnmount(() => { observer?.disconnect(); document.documentElement.style.r
 
       <transition name="dock">
         <div v-if="showDock" class="dock" role="region" aria-label="Quick purchase">
-          <div class="min-w-0"><p class="truncate text-sm font-medium">{{ product.title }}</p><p class="tabular font-semibold">{{ formatLKR(selectedUnitPrice) }}</p></div>
-          <button :disabled="soldOut" class="btn btn-ink" @click="addToCart">{{ soldOut ? 'Sold out' : 'Add' }}</button>
-          <button :disabled="soldOut" class="btn btn-accent" @click="buyNow">Buy now</button>
+          <div class="min-w-0"><p class="truncate text-sm font-medium">{{ product.title }}</p><p class="tabular font-semibold">{{ formatLKR(selectedUnitPrice) }}<span v-if="quantity > 1"> each</span></p></div>
+          <button :disabled="soldOut || !validQuantity" class="btn btn-ink" @click="addToCart">{{ soldOut ? 'Sold out' : 'Add' }}</button>
+          <button :disabled="soldOut || !validQuantity" class="btn btn-accent" @click="buyNow">Buy now</button>
         </div>
       </transition>
     </div>
@@ -188,7 +228,12 @@ onBeforeUnmount(() => { observer?.disconnect(); document.documentElement.style.r
 .pdp-grid { display: grid; gap: 28px; margin-top: 12px; }
 .pdp-grid > * { min-width: 0; }
 @media (min-width: 1024px) { .pdp-grid { grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr); gap: 56px; align-items: start; } }
-.gallery-main { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 1; }
+.photo-label { position: absolute; bottom: 10px; right: 10px; padding: 5px 10px; border-radius: var(--radius-m); color: var(--ink); background: var(--surface); border: 1px solid var(--line); }
+.photo-viewer { width: min(96vw, 1100px); margin: auto; border-radius: var(--radius-l); background: var(--surface); }
+.photo-tools { display: flex; justify-content: flex-end; padding: 8px; }
+.photo-scroll { overflow: auto; max-height: 76dvh; overscroll-behavior: contain; background: white; }
+.photo-scroll :deep(img) { width: 100%; min-width: 720px; max-width: none; }
+.gallery-main { position: relative; display: block; width: 100%; cursor: zoom-in; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; aspect-ratio: 1; }
 .gallery-img { width: 100%; height: 100%; object-fit: contain; padding: 6%; }
 .gallery-img[data-photo="scene"] { padding: 0; }
 .gallery-thumbs { margin-top: 10px; gap: 8px; }
