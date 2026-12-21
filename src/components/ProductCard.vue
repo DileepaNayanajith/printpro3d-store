@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { EyeIcon, HeartIcon } from '@heroicons/vue/24/outline'
+import { EyeIcon, HeartIcon, ShoppingBagIcon } from '@heroicons/vue/24/outline'
 import { HeartIcon as HeartSolid } from '@heroicons/vue/24/solid'
 import ProductImage from './ProductImage.vue'
 import StockStatus from './StockStatus.vue'
@@ -39,10 +39,10 @@ const link = computed(() => `/products/${props.product.id}`)
       </div>
       <p v-if="product.bulkPrice && product.bulkMin" class="card-note">{{ product.bulkMin }}+ for {{ formatLKR(product.bulkPrice) }} each</p>
       <div class="card-actions">
-        <button type="button" class="btn btn-ink btn-sm" :disabled="soldOut" @click="addToCart(product)">
+        <button type="button" :class="['btn btn-ink btn-sm card-add', { 'is-icon': !soldOut && !needsChoice(product) }]" :disabled="soldOut" :aria-label="!soldOut && !needsChoice(product) ? `Add to cart: ${product.title}` : undefined" @click="addToCart(product)">
           <template v-if="soldOut">Sold out</template>
           <template v-else-if="needsChoice(product)"><span class="max-sm:hidden">Choose colour</span><span class="sm:hidden">Choose</span></template>
-          <template v-else><span class="max-sm:hidden">Add to cart</span><span class="sm:hidden">Add</span></template>
+          <template v-else><span class="max-sm:hidden">Add to cart</span><ShoppingBagIcon class="add-icon sm:hidden" aria-hidden="true" /></template>
         </button>
         <button type="button" class="btn btn-line btn-sm" :disabled="soldOut" @click="buyNow(product)">Buy now</button>
       </div>
@@ -86,5 +86,11 @@ const link = computed(() => `/products/${props.product.id}`)
   .card-actions { gap: 4px; padding-top: 10px; }
   .card-actions .btn { min-height: 44px; font-size: .8rem; padding: 0 4px; }
   .card-img { padding: 8%; }
+  /* Phones: an icon-sized Add button leaves room for a full-width Buy now. */
+  .card-actions { grid-template-columns: auto 1fr; }
+  .card-add.is-icon { width: 44px; padding: 0; }
+  .add-icon { width: 20px; height: 20px; }
 }
+/* Touch screens open the product page on tap, so quick view is desktop only. */
+@media (hover: none), (max-width: 767px) { .card-quick { display: none; } }
 </style>

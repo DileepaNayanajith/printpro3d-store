@@ -1,5 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+// Phone shortcuts under the hero, so shoppers reach a category without scrolling past the robot.
+const quickCats = [
+  { label: 'Development boards', to: '/products?category=development-boards' },
+  { label: 'Sensors', to: '/products?category=sensors' },
+  { label: 'Robotics kits', to: '/products?group=robotics' },
+  { label: '3D printing', to: '/products?group=3d-printing' },
+  { label: 'RC cars', to: '/products?category=rc-cars' },
+  { label: 'Drones', to: '/products?group=drones' },
+]
 import { ArrowRightIcon, BanknotesIcon, ChatBubbleLeftRightIcon, CubeIcon, TruckIcon, WrenchScrewdriverIcon } from '@heroicons/vue/24/outline'
 import HeroRobot from '../components/HeroRobot.vue'
 import ProductCard from '../components/ProductCard.vue'
@@ -65,6 +74,9 @@ const faqs = [
             <router-link to="/products" class="btn btn-ink btn-lg">Shop Products</router-link>
             <router-link to="/custom-print" class="btn btn-line btn-lg">Get a 3D Print Quote</router-link>
           </div>
+          <nav class="quick-cats" aria-label="Popular categories">
+            <router-link v-for="chip in quickCats" :key="chip.to" :to="chip.to" class="quick-cat">{{ chip.label }}</router-link>
+          </nav>
         </div>
         <div class="hero-visual"><HeroRobot /></div>
       </div>
@@ -181,12 +193,27 @@ const faqs = [
 .hero { border-bottom: 1px solid var(--line); overflow: hidden; }
 .hero-grid { display: grid; align-items: center; gap: 8px; padding-top: clamp(32px, 6vw, 72px); }
 @media (min-width: 1024px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; min-height: min(660px, calc(100svh - 108px)); padding-top: 0; } }
+.hero-copy { min-width: 0; }
 .hero-title { display: flex; flex-direction: column; margin: 0; }
 .hero-lead { margin-top: 24px; max-width: 34ch; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 .hero-visual { position: relative; height: clamp(340px, 82vw, 520px); margin-inline: -8px; }
 @media (min-width: 1024px) { .hero-visual { height: 100%; min-height: 540px; margin: 0 -24px 0 0; } }
 @media (max-width: 479px) { .hero-ctas .btn { flex: 1 1 100%; } }
+.quick-cats { display: none; }
+@media (max-width: 1023px) {
+  .hero-lead { margin-top: 16px; }
+  .hero-ctas { margin-top: 24px; }
+  .hero-visual { height: clamp(260px, 62vw, 440px); }
+  .quick-cats { display: flex; gap: 8px; margin: 20px calc(-1 * clamp(16px, 4vw, 40px)) 0; padding: 0 clamp(16px, 4vw, 40px) 4px; overflow-x: auto; scrollbar-width: none; }
+  .quick-cats::-webkit-scrollbar { display: none; }
+  .quick-cat { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--surface); font-size: .875rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .quick-cat:active { background: var(--surface-2); }
+}
+@media (min-width: 380px) and (max-width: 479px) {
+  .hero-ctas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-ctas .btn { min-height: 50px; padding: 0 10px; font-size: .9rem; white-space: normal; line-height: 1.2; text-align: center; }
+}
 
 /* Category tiles */
 .tiles { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }

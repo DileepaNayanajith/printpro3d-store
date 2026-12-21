@@ -6,7 +6,8 @@ import QuickView from './components/QuickView.vue'
 import { consentOpen } from './lib/consent'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { Bars3Icon, HeartIcon, MagnifyingGlassIcon, MoonIcon, ShoppingBagIcon, SunIcon, UserIcon, XMarkIcon } from '@heroicons/vue/24/outline'
+import { Bars3Icon, ChatBubbleLeftRightIcon, HeartIcon, HomeIcon, MagnifyingGlassIcon, MoonIcon, ShoppingBagIcon, Squares2X2Icon, SunIcon, UserIcon, XMarkIcon } from '@heroicons/vue/24/outline'
+import { openSupportChat } from './lib/support'
 import { useCartStore } from './stores/cartStore'
 import { useWishlistStore } from './stores/wishlistStore'
 import { useCompareStore } from './stores/compareStore'
@@ -23,6 +24,10 @@ const mobileSearchOpen = ref(false)
 const mobileSearch = ref<InstanceType<typeof SearchBox> | null>(null)
 const year = new Date().getFullYear()
 const isAdminArea = computed(() => route.path.startsWith('/admin'))
+
+// Phone tab bar. Product, cart and checkout pages have their own purchase dock instead.
+const showTabbar = computed(() => !/^\/products\/[^/]+$/.test(route.path) && !['/cart', '/checkout', '/success'].includes(route.path))
+const openHelp = () => { closeMenu(); openSupportChat() }
 
 const primaryNav = [{ label: 'Shop', to: '/products' }, ...storeGroups.map(group => ({ label: group.label, to: `/products?group=${group.id}` }))]
 const isActive = (to: string) => {
@@ -49,7 +54,7 @@ watch(() => route.fullPath, () => {
 
 <template>
   <div v-if="isAdminArea" class="min-h-screen bg-slate-950 text-white"><router-view /></div>
-  <div v-else :class="['storefront min-h-screen', { 'dark-theme': theme.theme === 'dark' }]">
+  <div v-else :class="['storefront min-h-screen', { 'dark-theme': theme.theme === 'dark', 'has-tabbar': showTabbar }]">
     <a href="#main" class="skip-link">Skip to content</a>
     <div class="announce">
       <div class="wrap announce-inner">
@@ -94,6 +99,7 @@ watch(() => route.fullPath, () => {
         <router-link to="/wishlist">Wishlist<span v-if="wishlist.totalItems" class="t-muted"> ({{ wishlist.totalItems }})</span></router-link>
         <router-link to="/compare">Compare<span v-if="compare.items.length" class="t-muted"> ({{ compare.items.length }})</span></router-link>
         <router-link to="/contact">Contact and support</router-link>
+        <button type="button" class="drawer-link" @click="openHelp">Quick help</button>
       </nav>
       <div class="drawer-foot">
         <button class="btn btn-line w-full" @click="theme.toggle()"><MoonIcon v-if="theme.theme === 'light'" class="h-5 w-5" /><SunIcon v-else class="h-5 w-5" />{{ theme.theme === 'light' ? 'Dark theme' : 'Light theme' }}</button>
@@ -148,6 +154,14 @@ watch(() => route.fullPath, () => {
       </div>
     </footer>
 
+    <nav v-if="showTabbar" class="tabbar" aria-label="Quick links">
+      <router-link to="/" :class="['tab', { 'is-on': route.path === '/' }]" :aria-current="route.path === '/' ? 'page' : undefined"><HomeIcon class="tab-icon" />Home</router-link>
+      <router-link to="/products" :class="['tab', { 'is-on': route.path === '/products' }]" :aria-current="route.path === '/products' ? 'page' : undefined"><Squares2X2Icon class="tab-icon" />Shop</router-link>
+      <router-link to="/wishlist" :class="['tab', { 'is-on': route.path === '/wishlist' }]"><span class="tab-icon-wrap"><HeartIcon class="tab-icon" /><span v-if="wishlist.totalItems" class="count-badge">{{ wishlist.totalItems }}</span></span>Saved</router-link>
+      <router-link to="/account" :class="['tab', { 'is-on': route.path === '/account' }]"><UserIcon class="tab-icon" />Account</router-link>
+      <button type="button" class="tab" @click="openHelp"><ChatBubbleLeftRightIcon class="tab-icon" />Help</button>
+    </nav>
+
     <QuickView />
     <LiveChat />
     <CookieConsent />
@@ -197,15 +211,16 @@ main { min-height: calc(100svh - var(--header-h, 64px)); }
 
 .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
 .drawer-nav { display: flex; flex-direction: column; padding: 8px 8px 12px; }
-.drawer-nav a { display: flex; align-items: center; min-height: 52px; padding: 0 12px; border-radius: 8px; font-size: 1.25rem; font-weight: 550; letter-spacing: -.02em; color: var(--ink); }
+.drawer-nav a, .drawer-nav .drawer-link { display: flex; align-items: center; min-height: 52px; padding: 0 12px; border-radius: 8px; font-size: 1.25rem; font-weight: 550; letter-spacing: -.02em; color: var(--ink); }
 .drawer-nav a[aria-current="page"] { color: var(--accent-ink); }
-.drawer-nav a:hover { background: var(--surface-2); }
+.drawer-nav a:hover, .drawer-nav .drawer-link:hover { background: var(--surface-2); }
 .drawer-nav-secondary { border-top: 1px solid var(--line); padding-top: 12px; }
-.drawer-nav-secondary a { font-size: 1rem; font-weight: 450; min-height: 46px; }
+.drawer-nav-secondary a, .drawer-nav-secondary .drawer-link { font-size: 1rem; font-weight: 450; min-height: 46px; }
 .drawer-foot { display: grid; gap: 8px; padding: 16px 20px 24px; border-top: 1px solid var(--line); }
 
 .site-footer { margin-top: 0; background: var(--dark); color: var(--dark-ink); }
 .footer-grid { display: grid; gap: 40px; padding-top: 64px; padding-bottom: 48px; grid-template-columns: 1fr; }
+@media (max-width: 639px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 16px; padding-top: 48px; } .footer-brand, .footer-grid > div:last-child { grid-column: 1 / -1; } }
 @media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .footer-head { font-size: .8125rem; font-weight: 500; color: var(--dark-muted); }
@@ -219,4 +234,18 @@ main { min-height: calc(100svh - var(--header-h, 64px)); }
 .footer-legal a, .footer-legal button { color: var(--dark-muted); min-height: 32px; display: inline-flex; align-items: center; font-size: inherit; }
 .footer-legal a:hover, .footer-legal button:hover { color: var(--dark-ink); }
 @media (max-width: 767px) { .site-footer { padding-bottom: var(--dock, 0px); } }
+
+/* Phone tab bar */
+.tabbar { display: none; }
+@media (max-width: 1023px) {
+  .has-tabbar { --tabbar: calc(60px + env(safe-area-inset-bottom)); padding-bottom: var(--tabbar); }
+  .tabbar { position: fixed; inset: auto 0 0 0; z-index: 65; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--tabbar); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--surface) 97%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+  .tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 48px; font-size: .7rem; font-weight: 500; color: var(--muted); }
+  .tab.is-on { color: var(--ink); }
+  .tab.is-on .tab-icon { color: var(--accent); }
+  .tab-icon { width: 22px; height: 22px; }
+  .tab-icon-wrap { position: relative; display: inline-flex; }
+  .tab-icon-wrap .count-badge { top: -6px; right: -10px; }
+}
+.drawer-link { text-align: left; }
 </style>

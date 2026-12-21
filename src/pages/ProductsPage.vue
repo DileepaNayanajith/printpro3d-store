@@ -84,6 +84,11 @@ watch(() => route.fullPath, () => filterDrawer.value?.close())
           <p v-if="intro" class="t-lead mt-3 max-w-xl">{{ intro }}</p>
         </div>
       </header>
+      <!-- Phones: one-tap switching between departments -->
+      <nav class="group-chips" aria-label="Departments">
+        <router-link :to="linkFor({})" :class="['group-chip', { 'is-on': !group && !category }]">All</router-link>
+        <router-link v-for="g in storeGroups" :key="g.id" :to="linkFor({ group: g.id })" :class="['group-chip', { 'is-on': group?.id === g.id }]">{{ g.label }}</router-link>
+      </nav>
 
       <div class="catalog-layout">
         <!-- Filters: sidebar on desktop, drawer on mobile, one template -->
@@ -191,6 +196,11 @@ watch(() => route.fullPath, () => filterDrawer.value?.close())
 .check { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: .925rem; cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--ink); }
 
+.group-chips { display: flex; gap: 8px; margin: 16px calc(-1 * clamp(16px, 4vw, 40px)) 0; padding: 0 clamp(16px, 4vw, 40px) 4px; overflow-x: auto; scrollbar-width: none; }
+.group-chips::-webkit-scrollbar { display: none; }
+.group-chip { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--surface); font-size: .875rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.group-chip.is-on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+@media (min-width: 1024px) { .group-chips { display: none; } }
 .toolbar { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) auto; }
 @media (min-width: 640px) { .toolbar { grid-template-columns: minmax(0, 1fr) auto auto; } }
 @media (min-width: 1024px) { .toolbar { grid-template-columns: minmax(0, 1fr) 220px; } }

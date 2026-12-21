@@ -76,7 +76,7 @@ const whatsapp = () => { trackWhatsapp('whatsapp_contact', 'live_chat'); window.
 </template>
 
 <style scoped>
-.chat { position: fixed; right: 16px; bottom: calc(16px + var(--dock, 0px)); z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.chat { position: fixed; right: 16px; bottom: calc(16px + var(--dock, 0px) + var(--tabbar, 0px)); z-index: 70; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 @media (min-width: 768px) { .chat { right: 24px; bottom: 24px; } }
 .chat-launcher { display: inline-flex; align-items: center; gap: 8px; height: 52px; min-width: 52px; padding: 0 18px 0 16px; border-radius: 26px; background: #111; color: #f2f2f0; border: 1px solid rgb(255 255 255 / .16); box-shadow: 0 10px 30px -10px rgb(0 0 0 / .45); transition: transform .2s var(--ease); }
 .chat-launcher:hover { transform: translateY(-1px); }
@@ -97,5 +97,6 @@ const whatsapp = () => { trackWhatsapp('whatsapp_contact', 'live_chat'); window.
 .chat-send { display: grid; place-items: center; width: 48px; flex-shrink: 0; border-radius: 8px; background: var(--ink); color: var(--bg); }
 .chat-enter-active, .chat-leave-active { transition: opacity .18s var(--ease), transform .18s var(--ease); }
 .chat-enter-from, .chat-leave-to { opacity: 0; transform: translateY(8px); }
-@media (max-width: 639px) { .chat-launcher-text { display: none; } .chat-launcher { padding: 0; width: 52px; justify-content: center; } }
+/* On phones and tablets Help lives in the tab bar and menu, so the floating button never covers products or forms. */
+@media (max-width: 1023px) { .chat-launcher { display: none; } .chat { right: 12px; left: 12px; bottom: calc(12px + var(--dock, 0px) + var(--tabbar, 0px)); } .chat-panel { width: 100%; height: min(560px, calc(100dvh - 140px - var(--tabbar, 0px))); } }
 </style>
