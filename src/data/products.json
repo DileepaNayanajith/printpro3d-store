@@ -1025,5 +1025,49 @@
       "Custom 3D-printed design — Black or White",
       "Locally built by PrintPro3D"
     ]
+  },
+  {
+    "colors": null,
+    "images": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null,
+    "stock": null,
+    "badge": "Photo coming soon",
+    "thumbnail": "/products/image-unavailable.svg",
+    "photoNote": "A product photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact module before ordering.",
+    "id": 1038,
+    "title": "28BYJ-48 5V Stepper Motor with ULN2003 Driver Module",
+    "sku": "P3D-28BYJ48-ULN2003",
+    "price": 450,
+    "category": "robotics",
+    "description": "A 28BYJ-48 5V geared stepper motor supplied with a ULN2003 driver module, for slow, precise movement in robotics, camera sliders, rotating displays and Arduino or ESP32 projects.",
+    "features": [
+      "28BYJ-48 5V geared stepper motor",
+      "ULN2003 driver module included",
+      "Works with Arduino and ESP32"
+    ]
+  },
+  {
+    "colors": null,
+    "images": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null,
+    "stock": null,
+    "badge": "Photo coming soon",
+    "thumbnail": "/products/image-unavailable.svg",
+    "photoNote": "A product photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact module before ordering.",
+    "id": 1039,
+    "title": "5V Relay Module",
+    "sku": "P3D-RELAY-5V",
+    "price": 250,
+    "category": "sensors",
+    "description": "A 5V relay module for switching lamps, fans and other loads from an Arduino, ESP32 or other microcontroller in home automation and control projects.",
+    "features": [
+      "5V relay coil",
+      "Microcontroller-controlled switching",
+      "For home automation and control projects"
+    ]
   }
 ]

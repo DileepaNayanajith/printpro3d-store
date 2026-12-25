@@ -65,6 +65,7 @@ const intro = computed(() => group.value?.blurb || (category.value ? '' : q.valu
 const activeFilters = computed(() => Number(inStockOnly.value) + Number(price.value !== 'all'))
 const countIn = (cats: string[]) => products.value.filter(p => cats.includes(p.category)).length
 
+const showComingSoon = computed(() => group.value?.id === 'electronics' || ['development-boards', 'sensors', 'displays'].includes(queryString('category')))
 const linkFor = (next: { category?: string; group?: string }) => ({ path: '/products', query: { ...(q.value ? { q: q.value } : {}), ...(next.category ? { category: next.category } : {}), ...(next.group ? { group: next.group } : {}) } })
 const clearAll = () => { inStockOnly.value = false; price.value = 'all'; search.value = ''; router.push('/products') }
 watch(() => route.fullPath, () => filterDrawer.value?.close())
@@ -84,6 +85,11 @@ watch(() => route.fullPath, () => filterDrawer.value?.close())
           <p v-if="intro" class="t-lead mt-3 max-w-xl">{{ intro }}</p>
         </div>
       </header>
+      <p v-if="showComingSoon" class="coming-soon">
+        <span class="coming-dot" aria-hidden="true"></span>
+        <span>More Arduino and ESP32 boards and modules are coming soon. Looking for something specific?</span>
+        <a :href="whatsappLink('Hi PRINTPRO3D, I am looking for this Arduino / ESP32 module: ')" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+      </p>
       <!-- Phones: one-tap switching between departments -->
       <nav class="group-chips" aria-label="Departments">
         <router-link :to="linkFor({})" :class="['group-chip', { 'is-on': !group && !category }]">All</router-link>
@@ -196,6 +202,9 @@ watch(() => route.fullPath, () => filterDrawer.value?.close())
 .check { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: .925rem; cursor: pointer; }
 .check input { width: 18px; height: 18px; accent-color: var(--ink); }
 
+.coming-soon { display: block; line-height: 1.55; margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-m); background: var(--surface); font-size: .9rem; color: var(--ink-2); }
+.coming-soon a { margin-left: 6px; white-space: nowrap; font-weight: 550; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.coming-dot { display: inline-block; vertical-align: 2px; margin-right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .group-chips { display: flex; gap: 8px; margin: 16px calc(-1 * clamp(16px, 4vw, 40px)) 0; padding: 0 clamp(16px, 4vw, 40px) 4px; overflow-x: auto; scrollbar-width: none; }
 .group-chips::-webkit-scrollbar { display: none; }
 .group-chip { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--surface); font-size: .875rem; font-weight: 500; color: var(--ink); white-space: nowrap; }

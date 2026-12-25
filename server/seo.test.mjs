@@ -41,7 +41,7 @@ test('all public pages contain unique metadata, canonical, real product JSON-LD 
 test('category URLs are prerendered and canonical; private/search URLs are noindex; invalid pages return 404',async t=>{
  const base=await fixture(t)
  const category=await fetch(base+'/products?category=sensors');const html=await category.text();assert.equal(category.status,200);assert.match(html,/Sensors Sri Lanka/);assert.match(html,/rel="canonical" href="https:\/\/printpro3d.lk\/products\?category=sensors"/)
- assert.equal((html.match(/class="product-card /g)||[]).length,7)
+ assert.equal((html.match(/class="product-card /g)||[]).length,8)
  for(const path of ['/cart','/checkout','/account','/admin','/wishlist','/compare','/success','/products?q=esp32']){
   const r=await fetch(base+path);assert.equal(r.status,200);assert.equal(r.headers.get('x-robots-tag'),'noindex, follow');assert.match(await r.text(),/content="noindex, follow"/)
  }
