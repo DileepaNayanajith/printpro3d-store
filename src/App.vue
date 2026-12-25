@@ -3,6 +3,7 @@ import CookieConsent from './components/CookieConsent.vue'
 import SearchBox from './components/SearchBox.vue'
 import LiveChat from './components/LiveChat.vue'
 import QuickView from './components/QuickView.vue'
+import SnowFall from './components/SnowFall.vue'
 import { consentOpen } from './lib/consent'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -162,6 +163,7 @@ watch(() => route.fullPath, () => {
       <button type="button" class="tab" @click="openHelp"><ChatBubbleLeftRightIcon class="tab-icon" />Help</button>
     </nav>
 
+    <SnowFall :dark="theme.theme === 'dark'" />
     <QuickView />
     <LiveChat />
     <CookieConsent />
