@@ -34,6 +34,8 @@ export function createStore(env, directory=resolve('dist')) {
         return await inventory(req,res,()=>analytics(req,res,()=>checkout(req,res,next)))
       }
       if(!['GET','HEAD'].includes(req.method))return reply(405,{error:'Method not allowed.'})
+      // Staff shortcut: the real admin is the OMS, which has its own login. Temporary, so browsers never cache it.
+      if(env.OMS_URL&&/^\/admin(\/|$)/.test(pathname)){res.statusCode=302;res.setHeader('Location',new URL('/',env.OMS_URL).href);res.setHeader('Cache-Control','no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');return res.end()}
       if(pathname==='/robots.txt' || pathname==='/sitemap.xml') {
         const body=pathname==='/robots.txt'?robotsText:sitemap(await loadCatalog())
         res.setHeader('Content-Type',pathname==='/robots.txt'?'text/plain; charset=utf-8':'application/xml; charset=utf-8')

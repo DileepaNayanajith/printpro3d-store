@@ -200,3 +200,13 @@ test('live stock overrides static sold-out stock and is sent to OMS',async t=>{
  assert.equal((await post({...data,request_id:'new-order-123456789012345'})).status,409)
  assert.equal(received.length,3)
 })
+
+test('/admin opens the OMS home page and nothing else redirects there',async t=>{
+  const {base,received}=await fixture(t)
+  for(const path of ['/admin','/admin/','/admin/login?redirect=//evil.example']){
+    const r=await fetch(base+path,{redirect:'manual'});assert.equal(r.status,302);assert.equal(r.headers.get('cache-control'),'no-store')
+    const target=new URL(r.headers.get('location'));assert.equal(target.hostname,'127.0.0.1');assert.equal(target.pathname+target.search,'/')
+  }
+  assert.notEqual((await fetch(base+'/administrator',{redirect:'manual'})).status,302)
+  assert.equal(received.length,0)
+})
