@@ -54,6 +54,10 @@ const router = createRouter({
       component: () => import('../pages/CustomPrintPage.vue'),
     },
     {
+      path: '/flash',
+      component: () => import('../pages/FlashPage.vue'),
+    },
+    {
       path: '/admin',
       component: AdminPage,
       meta: { requiresAdmin: true },
