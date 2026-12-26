@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "chip": "ESP32-C3",
+  "parts": [
+    {
+      "path": "/firmware/mochi-mini/1.0.0/bootloader.bin",
+      "address": 0,
+      "size": 18688,
+      "sha256": "aef06602ac62ac1adbaf05d9f0fa085d0ae0efab291e0da5bf732743165d0e40"
+    },
+    {
+      "path": "/firmware/mochi-mini/1.0.0/partitions.bin",
+      "address": 32768,
+      "size": 3072,
+      "sha256": "aaae2888c5a6a348004b5b436f47abb25ae32e72d9003902955a998eda723edd"
+    },
+    {
+      "path": "/firmware/mochi-mini/1.0.0/boot_app0.bin",
+      "address": 57344,
+      "size": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    {
+      "path": "/firmware/mochi-mini/1.0.0/app.bin",
+      "address": 65536,
+      "size": 1177664,
+      "sha256": "137b0a60d0c9c251df8daca16dc63c47c5aefaef8039f7efc7241ec496b3ab52"
+    }
+  ]
+}

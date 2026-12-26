@@ -1,16 +1,17 @@
-# MOCHI S3 installer (`/flash`)
+# MOCHI installer (`/flash`)
 
-Customers install MOCHI S3 firmware from Chrome or Edge over USB. The browser talks straight to the board (Web Serial and `esptool-js`), so Wi-Fi passwords and Gemini keys never reach our server.
+Customers choose a MOCHI and install its firmware from Chrome or Edge over USB (Web Serial and `esptool-js`). Each firmware has a folder in `public/firmware/` with a `manifest.json`, a version folder and `LICENSES.txt`.
+
+| Folder | Robot | Source |
+|---|---|---|
+| `mochi-mini` | Small MOCHI: ESP32-C3, 0.96" OLED, TTP223 | `mochi-ai-chatbot-journey/MochiMini` |
+| `mochi-ai` | MOCHI AI chatbot: ESP32-S3 Zero, XiaoZhi, TTP223, no servos | `printpro3d-flash/firmware` on Dileepa's Mac (XiaoZhi 2.6.0, environment `zibo_zero`) |
 
 ## Release a new firmware
-1. In `mochi-ai-chatbot-journey/MochiS3`, raise `FW_VERSION` in `src/main.cpp`.
-2. Copy `src/secrets.example.h` to `src/secrets.h` and `src/link.example.h` to `src/link.h`, **unchanged**. These files are public, so your own Wi-Fi or key must not be in them.
-3. Run `pio run -e mochi_ww`.
-4. Put the five files in `public/firmware/mochi-s3/<version>/`: `bootloader.bin`, `partitions.bin` and `firmware.bin` (renamed `app.bin`) from `.pio/build/mochi_ww/`, `boot_app0.bin` from the Arduino core (`tools/partitions/`), and the wake word model `srmodels.bin` (renamed `wakeword.bin`), which `tools/flash_wakeword_model.sh` packs.
-5. Run `node scripts/mochi-manifest.mjs <version>` and delete the old version's folder.
-6. Install it on a real MOCHI S3 before you publish.
+1. Raise the version in the source and build it. The files are public, so never build in a Wi-Fi password or an API key.
+2. Copy the build into `public/firmware/<folder>/<version>/`, using the file names in `scripts/firmware-manifest.mjs`.
+3. Run `node scripts/firmware-manifest.mjs <folder> <version>` and delete the old version's folder.
+4. Install it on a real robot before you publish.
 
-Addresses come from `partitions_ww.csv`. Saved settings (0x9000) are not written, so an update keeps the customer's Wi-Fi and reminders. Keep `LICENSES.txt` current when a library changes.
-
-## Wiring diagram
-`node scripts/mochi-wiring.mjs` draws `public/flash/mochi-s3-wiring.svg`. When a pin changes in `MochiS3/src/pins.h`, change it there and in the table in `src/pages/FlashPage.vue`.
+## Wiring diagrams
+`node scripts/mochi-wiring.mjs` draws `public/flash/mochi-mini-wiring.svg`. `mochi-ai-wiring.svg` comes from `firmware/branding/make_wiring.py` in the XiaoZhi project. The tables are in `src/pages/FlashPage.vue`.
