@@ -111,6 +111,14 @@ test('anonymous analytics bridge keeps token private and strips additional field
  assert.equal(received[0].body.phone,undefined)
 })
 
+test('a successful flash forwards only the firmware and version to the OMS',async t=>{
+ const {post,received}=await fixture(t)
+ const event={visitor:'12345678-1234-1234-1234-123456789012',event:'abcdef01-1234-1234-1234-123456789012',page:'/flash',device:'desktop',source:'direct',flash:{firmware:'MOCHI AI chatbot',version:'1.1.0',secret:'drop'}}
+ assert.equal((await post(event,'https://store.test','/api/visit')).status,204)
+ assert.deepEqual(received[0].body.flash,{firmware:'MOCHI AI chatbot',version:'1.1.0'})
+ assert.equal(received[0].body.flash.secret,undefined)
+})
+
 // New catalog items use the same private OMS checkout bridge as existing stock.
 test('electronics and mixed rack order keep authoritative totals', async t => {
  const {post,received}=await fixture(t)

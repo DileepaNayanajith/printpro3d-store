@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { MochiError, choosePort, installFirmware, usbSupported } from '../lib/mochi-usb'
 import { whatsappLink } from '../lib/store-config'
+import { recordFlash } from '../lib/analytics'
 
 const robots = [
   {
@@ -52,6 +53,7 @@ async function install() {
     step.value = 'Downloading the firmware'; percent.value = 0; phase.value = 'installing'
     installed.value = await installFirmware(chosen.value, port, eraseAll.value, (text, value) => { step.value = text; percent.value = value })
     phase.value = 'done'
+    recordFlash(robot.value.name, installed.value) // Counts this install in the OMS website tab; never throws
   } catch (problem) {
     phase.value = 'start'
     error.value = problem instanceof MochiError ? problem.message : 'Something interrupted the installation. Unplug MOCHI, plug it in again and retry.'

@@ -23,7 +23,7 @@ export function analyticsMiddleware(env: Record<string,string>): Connect.NextHan
       const response=await fetch(new URL('/api/website/visit',env.OMS_URL),{
         method:'POST',redirect:'error',signal:AbortSignal.timeout(3000),
         headers:{'Content-Type':'application/json',Authorization:`Bearer ${env.OMS_WEBSITE_TOKEN}`},
-        body:JSON.stringify({visitor:data.visitor,event:data.event??null,page:data.page,device:data.device,source:data.source})
+        body:JSON.stringify({visitor:data.visitor,event:data.event??null,page:data.page,device:data.device,source:data.source,...(data.flash&&typeof data.flash==='object'&&!Array.isArray(data.flash)?{flash:{firmware:data.flash.firmware,version:data.flash.version}}:{})})
       })
       return reply(response.status===400?400:204)
     }catch{return reply(204)}
