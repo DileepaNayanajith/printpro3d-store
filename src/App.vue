@@ -4,7 +4,7 @@ import SearchBox from './components/SearchBox.vue'
 import LiveChat from './components/LiveChat.vue'
 import QuickView from './components/QuickView.vue'
 import SnowFall from './components/SnowFall.vue'
-import { consentOpen } from './lib/consent'
+import { openPrivacySettings } from './lib/consent'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Bars3Icon, ChatBubbleLeftRightIcon, HeartIcon, HomeIcon, MagnifyingGlassIcon, MoonIcon, ShoppingBagIcon, Squares2X2Icon, SunIcon, UserIcon, XMarkIcon } from '@heroicons/vue/24/outline'
@@ -150,7 +150,7 @@ watch(() => route.fullPath, () => {
         <div class="footer-legal">
           <router-link to="/terms">Terms</router-link>
           <router-link to="/privacy">Privacy</router-link>
-          <button type="button" @click="consentOpen = true">Privacy settings</button>
+          <button type="button" @click="openPrivacySettings">Privacy settings</button>
         </div>
       </div>
     </footer>
