@@ -418,10 +418,11 @@
     "price": 2800,
     "category": "robotics",
     "thumbnail": "/products/mochi-diy.webp",
-    "description": "Build your own Mochi companion robot with this DIY pack. Includes an ESP32-C3 SuperMini, a 0.96-inch I2C OLED display, casing and provided project code. Assembly and programming are required.",
+    "description": "Build your own Mochi companion robot with this DIY pack. Includes an ESP32-C3 SuperMini, a 0.96-inch I2C OLED display, a TTP223 touch sensor, casing and provided project code. Assembly and programming are required.",
     "features": [
       "ESP32-C3 SuperMini",
       "0.96-inch I2C OLED display",
+      "TTP223 touch sensor",
       "Casing included",
       "Project code provided",
       "DIY assembly required"
@@ -430,7 +431,7 @@
       "/products/mochi-diy.webp",
       "/products/mochi-lineup.webp"
     ],
-    "photoNote": "The component photo also shows a touch module; it is not listed as a confirmed pack inclusion. The casing photo shows several examples; the pack includes one casing.",
+    "photoNote": "The casing photo shows several examples; the pack includes one casing.",
     "stock": null,
     "badge": "New arrival",
     "colors": null,
@@ -445,10 +446,11 @@
     "price": 3900,
     "category": "robotics",
     "thumbnail": "/products/mochi-diy-battery.webp",
-    "description": "Build your own Mochi companion robot that runs on a rechargeable battery. This DIY pack includes an ESP32-C3 SuperMini, a 0.96-inch I2C OLED display, a LiPo battery, a TP4056 charging module, casing and provided project code. Assembly and programming are required. Do not leave the battery in a hot car.",
+    "description": "Build your own Mochi companion robot that runs on a rechargeable battery. This DIY pack includes an ESP32-C3 SuperMini, a 0.96-inch I2C OLED display, a TTP223 touch sensor, a LiPo battery, a TP4056 charging module, casing and provided project code. Assembly and programming are required. Do not leave the battery in a hot car.",
     "features": [
       "ESP32-C3 SuperMini",
       "0.96-inch I2C OLED display",
+      "TTP223 touch sensor",
       "Rechargeable LiPo battery",
       "TP4056 charging module",
       "Casing included",
@@ -459,7 +461,7 @@
       "/products/mochi-diy-battery.webp",
       "/products/mochi-lineup.webp"
     ],
-    "photoNote": "The battery and charging module are illustrated in the component photo; the supplied parts may look different. The photo also shows a touch module; it is not listed as a confirmed pack inclusion. The casing photo shows several examples; the pack includes one casing.",
+    "photoNote": "The battery and charging module are illustrated in the component photo; the supplied parts may look different. The casing photo shows several examples; the pack includes one casing.",
     "stock": null,
     "badge": "New arrival",
     "colors": null,
