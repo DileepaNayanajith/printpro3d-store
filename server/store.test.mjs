@@ -143,6 +143,13 @@ test('new Mochi, skeleton and model rack products keep confirmed prices through 
  assert.equal(received.length,1)
 })
 
+test('Mochi battery version keeps its confirmed price through checkout', async t => {
+ const {post,received}=await fixture(t)
+ assert.equal((await post({...order,items:[{id:1040,quantity:1}],expected_total_cents:430000})).status,201)
+ assert.equal(received[0].body.total_cents,430000)
+ assert.match(received[0].body.product,/Mochi DIY Pack — Battery Version/)
+})
+
 test('new crawler prices remain authoritative through checkout',async t=>{
  const {post,received}=await fixture(t)
  const response=await post({...order,items:[{id:1025,quantity:1},{id:1026,quantity:1}],expected_total_cents:1470000})

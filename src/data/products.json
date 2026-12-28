@@ -439,6 +439,35 @@
     "bulkPrice": null
   },
   {
+    "id": 1040,
+    "title": "Mochi DIY Pack — Battery Version",
+    "sku": "P3D-MOCHI-DIY-BATTERY",
+    "price": 3900,
+    "category": "robotics",
+    "thumbnail": "/products/mochi-diy-battery.webp",
+    "description": "Build your own Mochi companion robot that runs on a rechargeable battery. This DIY pack includes an ESP32-C3 SuperMini, a 0.96-inch I2C OLED display, a LiPo battery, a TP4056 charging module, casing and provided project code. Assembly and programming are required. Do not leave the battery in a hot car.",
+    "features": [
+      "ESP32-C3 SuperMini",
+      "0.96-inch I2C OLED display",
+      "Rechargeable LiPo battery",
+      "TP4056 charging module",
+      "Casing included",
+      "Project code provided",
+      "DIY assembly required"
+    ],
+    "images": [
+      "/products/mochi-diy-battery.webp",
+      "/products/mochi-lineup.webp"
+    ],
+    "photoNote": "The battery and charging module are illustrated in the component photo; the supplied parts may look different. The photo also shows a touch module; it is not listed as a confirmed pack inclusion. The casing photo shows several examples; the pack includes one casing.",
+    "stock": null,
+    "badge": "New arrival",
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null
+  },
+  {
     "id": 1023,
     "title": "Skeleton Figure Pack — 4 Figures, 10 cm",
     "sku": "P3D-SKELETON-4-10CM",

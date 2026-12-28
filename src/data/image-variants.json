@@ -381,6 +381,14 @@
   "ratio": 0.75,
   "white": false
  },
+ "/products/mochi-diy-battery.webp": {
+  "name": "mochi-diy-battery",
+  "widths": [
+   480
+  ],
+  "ratio": 0.75,
+  "white": false
+ },
  "/products/mochi-diy.webp": {
   "name": "mochi-diy",
   "widths": [
