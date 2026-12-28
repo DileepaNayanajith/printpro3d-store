@@ -18,14 +18,19 @@ const robots = [
       ['Touch sensor (TTP223)', 'I/O to 3', 'VCC to 3.3, GND to G'],
     ],
     note: 'Already wired to other pins? MOCHI finds the screen and the sensor by itself on most of them.',
+    setupIntro: '',
+    afterNote: '',
+    buy: [],
   },
   {
     id: 'mochi-ai', name: 'MOCHI AI chatbot', board: 'ESP32-S3 Zero', about: 'Talks with you in English through XiaoZhi. Also a clock, timer and reminders. No motors.',
     image: { src: '/flash/mochi-ai-wiring.svg', width: 1600, height: 1330 },
     after: [
-      ['Connect it to Wi-Fi', 'The screen shows a hotspot name. Join it from your phone and choose your home Wi-Fi. It must be 2.4 GHz.'],
-      ['Activate it', 'The screen shows a 6-digit code. Sign in at xiaozhi.me, add a device and type the code. Choose English there.'],
-      ['Hold and talk', 'Hold the touch sensor while you speak and let go when you finish.'],
+      ['Switch it on', 'Charge it over USB-C and turn it on. The screen lights up.'],
+      ['Connect it to Wi-Fi', 'The screen shows its own Wi-Fi hotspot. Join it from your phone, then choose your home Wi-Fi and enter the password. It must be a 2.4 GHz network.'],
+      ['Make a free Xiaozhi account', 'On your phone or computer open xiaozhi.me and sign in with your phone number or Google.'],
+      ['Add the robot', 'In the console open the agent page, choose “Add device” and type the 6-digit code shown on the robot’s screen. Set the language to English.'],
+      ['Talk to it', 'Hold the touch sensor while you speak and let go when you finish. It also shows a clock, timers and reminders.'],
     ],
     wiring: [
       ['Screen (1.3" OLED, SH1106)', 'SDA to 5, SCL to 6', 'VCC to 3V3, GND'],
@@ -35,6 +40,9 @@ const robots = [
       ['Speaker', 'None. Connects only to the amplifier + and −', 'None'],
     ],
     note: 'It must be the ESP32-S3 Zero with 4 MB flash and 2 MB PSRAM.',
+    setupIntro: 'Bought the ready-made AI Desk Buddy? It arrives already installed — skip the install above and start from “Connect it to Wi-Fi”.',
+    afterNote: 'No code on the screen, or it stopped working? Restart the robot and reconnect to Wi-Fi to get a new code.',
+    buy: [['DIY kit', 'https://printpro3d.lk/products/1036'], ['Ready-made AI Desk Buddy', 'https://printpro3d.lk/products/1037']],
   },
 ] as const
 
@@ -103,8 +111,13 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', leaving))
     </section>
 
     <section class="need">
-      <h2 class="t-h3">After installing {{ robot.name }}</h2>
+      <h2 class="t-h3">Set up {{ robot.name }}</h2>
+      <p v-if="robot.setupIntro" class="t-muted mt-2">{{ robot.setupIntro }}</p>
       <ol><li v-for="[title, text] in robot.after" :key="title"><strong>{{ title }}.</strong> {{ text }}</li></ol>
+      <p v-if="robot.afterNote" class="t-muted mt-4">{{ robot.afterNote }}</p>
+      <p v-if="robot.buy.length" class="buy mt-4">Get this robot:
+        <template v-for="([label, url], i) in robot.buy" :key="url"><a :href="url">{{ label }}</a><span v-if="i < robot.buy.length - 1"> · </span></template>
+      </p>
     </section>
 
     <section class="need">
