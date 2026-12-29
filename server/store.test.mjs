@@ -131,16 +131,21 @@ test('electronics and mixed rack order keep authoritative totals', async t => {
  assert.equal(received.length,1)
 })
 
-test('new Mochi, skeleton and model rack products keep confirmed prices through checkout', async t => {
+test('new Mochi and model rack products keep confirmed prices through checkout', async t => {
  const {post,received}=await fixture(t)
- const items=[1021,1022,1023,1024].map(id=>({id,quantity:1}))
- assert.equal((await post({...order,items,expected_total_cents:945000})).status,201)
- assert.equal(received[0].body.total_cents,945000)
+ const items=[1021,1022,1024].map(id=>({id,quantity:1}))
+ assert.equal((await post({...order,items,expected_total_cents:820000})).status,201)
+ assert.equal(received[0].body.total_cents,820000)
  assert.match(received[0].body.product,/Mochi Companion Robot/)
- assert.match(received[0].body.product,/Skeleton Figure Pack/)
  assert.match(received[0].body.product,/1:32 Model Car Display Rack/)
  assert.equal((await post({...order,items,expected_total_cents:1})).status,409)
  assert.equal(received.length,1)
+})
+
+test('discontinued skeleton pack cannot be checked out', async t => {
+ const {post,received}=await fixture(t)
+ assert.equal((await post({...order,items:[{id:1023,quantity:1}],expected_total_cents:165000})).status,400)
+ assert.equal(received.length,0)
 })
 
 test('Mochi battery version keeps its confirmed price through checkout', async t => {
