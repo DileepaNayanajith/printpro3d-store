@@ -46,6 +46,17 @@ const robots = [
   },
 ] as const
 
+const codes = [
+  {
+    id: 'wifi-motion-sensing',
+    name: 'Wi-Fi motion sensing',
+    board: 'ESP32-C3 SuperMini',
+    about: 'Sense movement in a room using only Wi-Fi — no camera, no sensor and no wiring. It reads how your router’s signal (CSI) changes when someone moves.',
+    file: '/codes/wifi-motion-sensing/WifiMotion.ino',
+    how: 'Open it in the Arduino IDE, type your 2.4 GHz Wi-Fi name and password at the top, set “USB CDC On Boot” to Enabled, and flash it to an ESP32-C3 SuperMini. The blue LED lights up when it senses movement. Not yet tested on a real board.',
+  },
+] as const
+
 const chosen = ref<(typeof robots)[number]['id']>('mochi-mini')
 const robot = computed(() => robots.find(item => item.id === chosen.value)!)
 const supported = ref<boolean | null>(null)
@@ -140,6 +151,19 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', leaving))
       <p class="mt-4"><a class="btn btn-line" :href="help" target="_blank" rel="noopener">Ask us on WhatsApp</a></p>
       <p class="t-small t-muted mt-4"><a :href="`/firmware/${robot.id}/LICENSES.txt`" target="_blank" rel="noopener">Open-source licences</a></p>
     </section>
+
+    <section class="need" id="codes">
+      <h2 class="t-h3">Project codes</h2>
+      <p class="t-muted mt-2">Free Arduino code from our videos, for you to build yourself.</p>
+      <ul class="code-list">
+        <li v-for="c in codes" :key="c.id">
+          <div class="code-head"><b>{{ c.name }}</b> <small>{{ c.board }}</small></div>
+          <p class="t-muted mt-2">{{ c.about }}</p>
+          <p class="t-small t-muted mt-2">{{ c.how }}</p>
+          <p class="mt-4"><a class="btn btn-line" :href="c.file" download>Download the code ({{ c.file.split('/').pop() }})</a></p>
+        </li>
+      </ul>
+    </section>
   </div>
 </template>
 
@@ -176,4 +200,10 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', leaving))
 .table table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .9375rem; line-height: 1.45; text-align: left; }
 .table th, .table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .table th { font-weight: 600; }
+.code-list { margin-top: 16px; padding-left: 0; list-style: none; }
+.code-list li { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--surface); }
+.code-list li + li { margin-top: 12px; }
+.code-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.code-head b { font-weight: 600; color: var(--ink); }
+.code-head small { font-size: .875rem; color: var(--muted); }
 </style>
