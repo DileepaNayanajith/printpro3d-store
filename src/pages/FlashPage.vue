@@ -52,8 +52,24 @@ const codes = [
     name: 'Wi-Fi motion sensing',
     board: 'ESP32-C3 SuperMini',
     about: 'Sense movement in a room using only Wi-Fi — no camera, no sensor and no wiring. It reads how your router’s signal (CSI) changes when someone moves.',
-    file: '/codes/wifi-motion-sensing/WifiMotion.ino',
     how: 'Open it in the Arduino IDE, type your 2.4 GHz Wi-Fi name and password at the top, set “USB CDC On Boot” to Enabled, and flash it to an ESP32-C3 SuperMini. The blue LED lights up when it senses movement. Not yet tested on a real board.',
+    files: ['/codes/wifi-motion-sensing/WifiMotion.ino'],
+  },
+  {
+    id: 'esp-now-button-led',
+    name: 'ESP-NOW button → LED',
+    board: 'Two ESP32 boards',
+    about: 'Press a button on one ESP32 and an LED lights up on another — straight board-to-board with ESP-NOW, no router and no internet.',
+    how: 'Flash the receiver first and read its MAC address from the Serial Monitor, paste that into the sender, then flash the sender. Button on GPIO4 (sender), LED on GPIO5 (receiver).',
+    files: ['/codes/esp-now-button-led/EspNowSender.ino', '/codes/esp-now-button-led/EspNowReceiver.ino'],
+  },
+  {
+    id: 'gyro-car',
+    name: 'Gyro car — tilt to drive',
+    board: 'D1 Mini (ESP8266) + L298N',
+    about: 'Drive a 4WD car by tilting your phone. It joins the car’s own Wi-Fi — no app and no internet — and reads the phone’s motion sensor.',
+    how: 'Flash it to a D1 Mini (board “LOLIN(WEMOS) D1 R2 & mini”, CPU 160 MHz). Join the “PrintPro3D-Gyro” Wi-Fi (password 12345678), open https://192.168.4.1, tap START and tilt to drive. Not yet tested on a real board.',
+    files: ['/codes/gyro-car/GyroCar.ino'],
   },
 ] as const
 
@@ -160,7 +176,7 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', leaving))
           <div class="code-head"><b>{{ c.name }}</b> <small>{{ c.board }}</small></div>
           <p class="t-muted mt-2">{{ c.about }}</p>
           <p class="t-small t-muted mt-2">{{ c.how }}</p>
-          <p class="mt-4"><a class="btn btn-line" :href="c.file" download>Download the code ({{ c.file.split('/').pop() }})</a></p>
+          <p class="mt-4 downloads"><a v-for="path in c.files" :key="path" class="btn btn-line" :href="path" download>Download {{ path.split('/').pop() }}</a></p>
         </li>
       </ul>
     </section>
@@ -206,4 +222,5 @@ onBeforeUnmount(() => window.removeEventListener('beforeunload', leaving))
 .code-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .code-head b { font-weight: 600; color: var(--ink); }
 .code-head small { font-size: .875rem; color: var(--muted); }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
 </style>
