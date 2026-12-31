@@ -200,6 +200,24 @@
   "ratio": 1,
   "white": true
  },
+ "/products/gyro-car-diy-kit-parts.webp": {
+  "name": "gyro-car-diy-kit-parts",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": false
+ },
+ "/products/gyro-car-diy-kit.webp": {
+  "name": "gyro-car-diy-kit",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": true
+ },
  "/products/hc-sr04.webp": {
   "name": "hc-sr04",
   "widths": [

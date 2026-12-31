@@ -470,6 +470,35 @@
     "bulkPrice": null
   },
   {
+    "id": 1041,
+    "title": "Gyro Car DIY Kit — Tilt to Drive",
+    "sku": "P3D-GYRO-CAR-DIY",
+    "price": 5950,
+    "category": "robotics",
+    "thumbnail": "/products/gyro-car-diy-kit.webp",
+    "description": "Build a 4WD robot car that you drive by tilting your phone. This DIY kit includes a D1 Mini (ESP8266) board, an L298N motor driver, a 4WD car chassis kit with motors and wheels, two 18650 batteries and provided project code. The car makes its own Wi-Fi, so no app or router is needed. Assembly and programming are required. A battery charger is not included. Disconnect the battery before you connect the USB cable.",
+    "features": [
+      "D1 Mini (ESP8266) board",
+      "L298N motor driver",
+      "4WD car chassis kit with motors and wheels",
+      "2 × 18650 batteries (7.4V)",
+      "Project code provided at printpro3d.lk/flash",
+      "Battery charger not included",
+      "DIY assembly required"
+    ],
+    "images": [
+      "/products/gyro-car-diy-kit.webp",
+      "/products/gyro-car-diy-kit-parts.webp"
+    ],
+    "photoNote": "The pictures are 3D illustrations; the supplied parts, colours and wiring may look different.",
+    "stock": null,
+    "badge": "New arrival",
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null
+  },
+  {
     "id": 1023,
     "title": "Skeleton Figure Pack — 4 Figures, 10 cm",
     "sku": "P3D-SKELETON-4-10CM",
