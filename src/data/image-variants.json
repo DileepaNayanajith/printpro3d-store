@@ -439,6 +439,15 @@
   "ratio": 0.75,
   "white": false
  },
+ "/products/mq6-gas-sensor.webp": {
+  "name": "mq6-gas-sensor",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": true
+ },
  "/products/nano-c.webp": {
   "name": "nano-c",
   "widths": [
