@@ -556,10 +556,13 @@
     "colorImages": null,
     "bulkMin": null,
     "bulkPrice": null,
-    "images": null,
-    "badge": "Photo coming soon",
-    "thumbnail": "/products/image-unavailable.svg",
-    "photoNote": "A kit photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact parts before ordering."
+    "images": [
+      "/products/heart-ecg-diy-kit.webp",
+      "/products/ad8232-ecg-kit.webp"
+    ],
+    "badge": "New arrival",
+    "thumbnail": "/products/heart-ecg-diy-kit.webp",
+    "photoNote": "Photos show reference parts; the supplied boards and colours may look different."
   },
   {
     "id": 1046,
@@ -587,10 +590,13 @@
     "colorImages": null,
     "bulkMin": null,
     "bulkPrice": null,
-    "images": null,
-    "badge": "Photo coming soon",
-    "thumbnail": "/products/image-unavailable.svg",
-    "photoNote": "A kit photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact parts before ordering."
+    "images": [
+      "/products/heart-ecg-diy-kit.webp",
+      "/products/ad8232-ecg-kit.webp"
+    ],
+    "badge": "New arrival",
+    "thumbnail": "/products/heart-ecg-diy-kit.webp",
+    "photoNote": "Photos show reference parts; the supplied boards and colours may look different. Headers come already soldered in this version."
   },
   {
     "id": 1041,
@@ -942,9 +948,9 @@
     "bulkMin": null,
     "bulkPrice": null,
     "images": null,
-    "badge": "Photo coming soon",
-    "thumbnail": "/products/image-unavailable.svg",
-    "photoNote": "A product photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact module before ordering."
+    "badge": "New arrival",
+    "thumbnail": "/products/ad8232-ecg-kit.webp",
+    "photoNote": "Reference photo; board layout, headers and packaging may vary."
   },
   {
     "id": 1042,

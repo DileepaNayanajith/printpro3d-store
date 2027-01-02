@@ -44,6 +44,15 @@
   "ratio": 0.75,
   "white": false
  },
+ "/products/ad8232-ecg-kit.webp": {
+  "name": "ad8232-ecg-kit",
+  "widths": [
+   480,
+   960
+  ],
+  "ratio": 1,
+  "white": true
+ },
  "/products/ai-desk-buddy.jpg": {
   "name": "ai-desk-buddy",
   "widths": [
@@ -222,6 +231,15 @@
   "name": "hc-sr04",
   "widths": [
    480
+  ],
+  "ratio": 1,
+  "white": true
+ },
+ "/products/heart-ecg-diy-kit.webp": {
+  "name": "heart-ecg-diy-kit",
+  "widths": [
+   480,
+   960
   ],
   "ratio": 1,
   "white": true
