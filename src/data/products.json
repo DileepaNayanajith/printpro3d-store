@@ -744,6 +744,30 @@
     "bulkPrice": null
   },
   {
+    "id": 1042,
+    "title": "MQ-6 LP Gas Sensor Module",
+    "sku": "P3D-MQ6",
+    "price": 600,
+    "category": "sensors",
+    "thumbnail": "/products/image-unavailable.svg",
+    "description": "An MQ-6 gas sensor module for LP gas, propane and butane. Use it with an Arduino or ESP32 to build gas-detection and alert projects. It runs on 5V, so reduce the analog output with two resistors before connecting it to a 3.3V board such as the ESP32. This is a module for DIY and learning projects. It does not replace a certified gas alarm.",
+    "features": [
+      "Responds to LP gas, propane and butane",
+      "5V supply",
+      "Analog output for gas level readings",
+      "Needs a warm-up time before readings settle",
+      "For DIY and learning projects — not a certified gas alarm"
+    ],
+    "images": null,
+    "photoNote": "A product photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact module before ordering.",
+    "stock": null,
+    "badge": "Photo coming soon",
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null
+  },
+  {
     "id": 1016,
     "title": "IR Sensor Module",
     "sku": "P3D-IR-MODULE",
