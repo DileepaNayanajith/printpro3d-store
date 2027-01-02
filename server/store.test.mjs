@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { mkdtemp,writeFile,rm } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { once } from 'node:events'
@@ -167,6 +168,18 @@ test('MQ-6 gas sensor keeps its confirmed price through checkout', async t => {
  assert.equal((await post({...order,items:[{id:1042,quantity:1}],expected_total_cents:100000})).status,201)
  assert.equal(received[0].body.total_cents,100000)
  assert.match(received[0].body.product,/MQ-6/)
+})
+
+test('heart sensors, heart kit and soldered kit versions keep their confirmed prices', async t => {
+ const {post,received}=await fixture(t)
+ const catalog=JSON.parse(readFileSync(new URL('../src/data/products.json',import.meta.url),'utf8'))
+ const prices={1043:980,1044:2800,1045:5830}
+ for(const [id,price] of Object.entries(prices))assert.equal(catalog.find(p=>p.id===+id).price,price)
+ const soldered=catalog.filter(p=>p.sku.endsWith('-SOLDERED'))
+ assert.equal(soldered.length,5)
+ for(const p of soldered)assert.equal(p.price,catalog.find(b=>b.sku===p.sku.replace('-SOLDERED','')).price+500)
+ assert.equal((await post({...order,items:[{id:1046,quantity:1}],expected_total_cents:673000})).status,201)
+ assert.match(received[0].body.product,/Heart Rate & ECG DIY Kit — Soldered Headers \+ Breadboard/)
 })
 
 test('new crawler prices remain authoritative through checkout',async t=>{

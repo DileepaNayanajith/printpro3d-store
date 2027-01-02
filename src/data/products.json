@@ -440,6 +440,36 @@
     "bulkPrice": null
   },
   {
+    "id": 1047,
+    "title": "Mochi DIY Pack — Soldered Headers + Breadboard",
+    "sku": "P3D-MOCHI-DIY-SOLDERED",
+    "price": 3300,
+    "category": "robotics",
+    "thumbnail": "/products/mochi-diy.webp",
+    "description": "The Mochi DIY Pack with the pin headers already soldered on the boards and modules, and a breadboard included. Build your own Mochi companion robot with this DIY pack. Includes an ESP32-C3 SuperMini, a 0.96-inch I2C OLED display, a TTP223 touch sensor, casing and provided project code. Assembly and programming are required.",
+    "features": [
+      "Pin headers already soldered",
+      "Breadboard included",
+      "ESP32-C3 SuperMini",
+      "0.96-inch I2C OLED display",
+      "TTP223 touch sensor",
+      "Casing included",
+      "Project code provided",
+      "DIY assembly required"
+    ],
+    "images": [
+      "/products/mochi-diy.webp",
+      "/products/mochi-lineup.webp"
+    ],
+    "photoNote": "The casing photo shows several examples; the pack includes one casing. The photos show the standard kit, without the soldered headers and breadboard.",
+    "stock": null,
+    "badge": "New arrival",
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null
+  },
+  {
     "id": 1040,
     "title": "Mochi DIY Pack — Battery Version",
     "sku": "P3D-MOCHI-DIY-BATTERY",
@@ -470,6 +500,99 @@
     "bulkPrice": null
   },
   {
+    "id": 1048,
+    "title": "Mochi DIY Pack — Battery Version — Soldered Headers + Breadboard",
+    "sku": "P3D-MOCHI-DIY-BATTERY-SOLDERED",
+    "price": 4400,
+    "category": "robotics",
+    "thumbnail": "/products/mochi-diy-battery.webp",
+    "description": "The Mochi DIY Pack (battery version) with the pin headers already soldered on the boards and modules, and a breadboard included. Build your own Mochi companion robot that runs on a rechargeable battery. This DIY pack includes an ESP32-C3 SuperMini, a 0.96-inch I2C OLED display, a TTP223 touch sensor, a 150mAh LiPo battery, a TP4056 charging module, casing and provided project code. Assembly and programming are required. Do not leave the battery in a hot car.",
+    "features": [
+      "Pin headers already soldered",
+      "Breadboard included",
+      "ESP32-C3 SuperMini",
+      "0.96-inch I2C OLED display",
+      "TTP223 touch sensor",
+      "Rechargeable 150mAh LiPo battery",
+      "TP4056 charging module",
+      "Casing included",
+      "Project code provided",
+      "DIY assembly required"
+    ],
+    "images": [
+      "/products/mochi-diy-battery.webp",
+      "/products/mochi-lineup.webp"
+    ],
+    "photoNote": "The battery and charging module are illustrated in the component photo; the supplied parts may look different. The casing photo shows several examples; the pack includes one casing. The photos show the standard kit, without the soldered headers and breadboard.",
+    "stock": null,
+    "badge": "New arrival",
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null
+  },
+  {
+    "id": 1045,
+    "title": "Heart Rate & ECG DIY Kit — ESP32-C3",
+    "sku": "P3D-HEART-ECG-DIY",
+    "price": 5830,
+    "category": "robotics",
+    "description": "Build a heart monitor that shows pulse and a live ECG wave on a small screen. This DIY kit includes an ESP32-C3 SuperMini, a MAX30102 pulse sensor, an AD8232 ECG module with cable and gel pads, a 0.96-inch OLED, a breadboard, jumper wires and provided project code. Assembly, soldering of the pin headers and programming are required. A power bank is not included. For learning only, not a medical device. While the ECG pads are on a person, power it only from a power bank that is not charging, never from a wall charger or a computer. Do not use it with a pacemaker or other implant.",
+    "features": [
+      "ESP32-C3 SuperMini",
+      "MAX30102 pulse and oxygen sensor",
+      "AD8232 ECG module with 3-lead cable and gel pads",
+      "0.96-inch I2C OLED display",
+      "Breadboard and jumper wires included",
+      "Project code provided at printpro3d.lk/flash",
+      "Pin headers are not soldered in this version",
+      "Power bank not included",
+      "For learning only — not a medical device",
+      "ECG pads on: use a power bank that is not charging, never a wall charger or computer",
+      "Do not use with a pacemaker or other implant"
+    ],
+    "stock": null,
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null,
+    "images": null,
+    "badge": "Photo coming soon",
+    "thumbnail": "/products/image-unavailable.svg",
+    "photoNote": "A kit photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact parts before ordering."
+  },
+  {
+    "id": 1046,
+    "title": "Heart Rate & ECG DIY Kit — Soldered Headers + Breadboard",
+    "sku": "P3D-HEART-ECG-DIY-SOLDERED",
+    "price": 6330,
+    "category": "robotics",
+    "description": "The Heart Rate & ECG DIY Kit with the pin headers already soldered on the boards and modules, and a breadboard included. Build a heart monitor that shows pulse and a live ECG wave on a small screen. This DIY kit includes an ESP32-C3 SuperMini, a MAX30102 pulse sensor, an AD8232 ECG module with cable and gel pads, a 0.96-inch OLED, a breadboard, jumper wires and provided project code. Assembly and programming are required. A power bank is not included. For learning only, not a medical device. While the ECG pads are on a person, power it only from a power bank that is not charging, never from a wall charger or a computer. Do not use it with a pacemaker or other implant.",
+    "features": [
+      "Pin headers already soldered",
+      "Breadboard included",
+      "ESP32-C3 SuperMini",
+      "MAX30102 pulse and oxygen sensor",
+      "AD8232 ECG module with 3-lead cable and gel pads",
+      "0.96-inch I2C OLED display",
+      "Jumper wires included",
+      "Project code provided at printpro3d.lk/flash",
+      "Power bank not included",
+      "For learning only — not a medical device",
+      "ECG pads on: use a power bank that is not charging, never a wall charger or computer",
+      "Do not use with a pacemaker or other implant"
+    ],
+    "stock": null,
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null,
+    "images": null,
+    "badge": "Photo coming soon",
+    "thumbnail": "/products/image-unavailable.svg",
+    "photoNote": "A kit photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact parts before ordering."
+  },
+  {
     "id": 1041,
     "title": "Gyro Car DIY Kit — Tilt to Drive",
     "sku": "P3D-GYRO-CAR-DIY",
@@ -491,6 +614,37 @@
       "/products/gyro-car-diy-kit-parts.webp"
     ],
     "photoNote": "The pictures are 3D illustrations; the supplied parts, colours and wiring may look different.",
+    "stock": null,
+    "badge": "New arrival",
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null
+  },
+  {
+    "id": 1050,
+    "title": "Gyro Car DIY Kit — Soldered Headers + Breadboard",
+    "sku": "P3D-GYRO-CAR-DIY-SOLDERED",
+    "price": 6450,
+    "category": "robotics",
+    "thumbnail": "/products/gyro-car-diy-kit.webp",
+    "description": "The Gyro Car DIY Kit with the pin headers already soldered on the boards and modules, and a breadboard included. Build a 4WD robot car that you drive by tilting your phone. This DIY kit includes a D1 Mini (ESP8266) board, an L298N motor driver, a 4WD car chassis kit with motors and wheels, two 18650 batteries and provided project code. The car makes its own Wi-Fi, so no app or router is needed. Assembly and programming are required. A battery charger is not included. Disconnect the battery before you connect the USB cable.",
+    "features": [
+      "Pin headers already soldered",
+      "Breadboard included",
+      "D1 Mini (ESP8266) board",
+      "L298N motor driver",
+      "4WD car chassis kit with motors and wheels",
+      "2 × 18650 batteries (7.4V)",
+      "Project code provided at printpro3d.lk/flash",
+      "Battery charger not included",
+      "DIY assembly required"
+    ],
+    "images": [
+      "/products/gyro-car-diy-kit.webp",
+      "/products/gyro-car-diy-kit-parts.webp"
+    ],
+    "photoNote": "The pictures are 3D illustrations; the supplied parts, colours and wiring may look different. The photos show the standard kit, without the soldered headers and breadboard.",
     "stock": null,
     "badge": "New arrival",
     "colors": null,
@@ -742,6 +896,55 @@
     "colorImages": null,
     "bulkMin": null,
     "bulkPrice": null
+  },
+  {
+    "id": 1043,
+    "title": "MAX30102 Pulse & Oxygen Sensor Module",
+    "sku": "P3D-MAX30102",
+    "price": 980,
+    "category": "sensors",
+    "description": "A MAX30102 optical sensor module that reads pulse and blood oxygen signals from a fingertip over I2C. Use it with an ESP32 or Arduino for heart-rate learning projects. For learning only, not a medical device.",
+    "features": [
+      "Optical pulse and oxygen sensing",
+      "I2C interface",
+      "For ESP32 and Arduino projects",
+      "For learning only — not a medical device"
+    ],
+    "stock": null,
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null,
+    "images": null,
+    "badge": "Photo coming soon",
+    "thumbnail": "/products/image-unavailable.svg",
+    "photoNote": "A product photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact module before ordering."
+  },
+  {
+    "id": 1044,
+    "title": "AD8232 ECG Module — Cable & Pads Included",
+    "sku": "P3D-AD8232",
+    "price": 2800,
+    "category": "sensors",
+    "description": "An AD8232 heart-signal (ECG) module with its 3-lead cable and disposable gel pads. Its analog output lets an ESP32 or Arduino draw a live ECG wave. For learning only, not a medical device. While the ECG pads are on a person, power it only from a power bank that is not charging, never from a wall charger or a computer. Do not use it with a pacemaker or other implant.",
+    "features": [
+      "AD8232 ECG module",
+      "3-lead cable and disposable gel pads included",
+      "Analog output",
+      "3.3V supply",
+      "For learning only — not a medical device",
+      "ECG pads on: use a power bank that is not charging, never a wall charger or computer",
+      "Do not use with a pacemaker or other implant"
+    ],
+    "stock": null,
+    "colors": null,
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null,
+    "images": null,
+    "badge": "Photo coming soon",
+    "thumbnail": "/products/image-unavailable.svg",
+    "photoNote": "A product photo is coming soon. Contact PRINTPRO3D if you need to confirm the exact module before ordering."
   },
   {
     "id": 1042,
@@ -1075,6 +1278,42 @@
       "3D-printed case in Black or White",
       "DIY kit — assembly required"
     ]
+  },
+  {
+    "id": 1049,
+    "title": "AI Robot DIY Kit — Soldered Headers + Breadboard",
+    "sku": "P3D-AI-ROBOT-DIY-S3-SOLDERED",
+    "price": 7490,
+    "category": "robotics",
+    "thumbnail": "/products/ai-robot-diy-kit.png",
+    "images": [
+      "/products/ai-robot-diy-kit.png"
+    ],
+    "stock": null,
+    "badge": "New arrival",
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "colorImages": null,
+    "bulkMin": null,
+    "bulkPrice": null,
+    "description": "The AI Robot DIY Kit with the pin headers already soldered on the boards and modules, and a breadboard included. Build your own Wi-Fi-enabled AI robot with voice chat, animated eyes and touch control. Choose a Black or White 3D-printed case. This is a DIY kit: assembly and Wi-Fi are required. Islandwide delivery available.",
+    "features": [
+      "Pin headers already soldered",
+      "Breadboard included",
+      "AI voice chat",
+      "Animated eyes and touch control",
+      "Wi-Fi enabled — Wi-Fi required",
+      "ESP32-S3 controller",
+      "1.3-inch OLED display",
+      "Microphone and speaker",
+      "MAX98357A amplifier",
+      "Li-Po battery, USB-C charger and power switch",
+      "3D-printed case in Black or White",
+      "DIY kit — assembly required"
+    ],
+    "photoNote": "The photos show the standard kit, without the soldered headers and breadboard."
   },
   {
     "id": 1037,

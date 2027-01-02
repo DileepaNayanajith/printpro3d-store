@@ -50,6 +50,12 @@ onMounted(() => {
 })
 const recentlyViewed = computed(() => mounted.value ? recent.items.filter(item => item.id !== product.value?.id).slice(0, 4) : [])
 const saved = computed(() => !!product.value && wishlist.isInWishlist(product.value.id))
+// A kit and its soldered-headers version are separate products, linked by SKU.
+const versions = computed(() => {
+  const base = product.value?.sku.replace(/-SOLDERED$/, '')
+  const pair = productsData.value.filter(item => item.sku === base || item.sku === `${base}-SOLDERED`)
+  return pair.length > 1 ? pair.sort((a, b) => a.price - b.price) : []
+})
 const ask = computed(() => product.value ? whatsappLink(`Hello PRINTPRO3D, I have a question about ${product.value.title} (SKU ${product.value.sku}).`) : '')
 
 watch(product, value => {
@@ -149,6 +155,10 @@ onBeforeUnmount(() => { observer?.disconnect(); document.documentElement.style.r
           <p v-if="product.photoNote" class="t-small t-muted mt-4">{{ product.photoNote }}</p>
 
           <div id="purchase" class="purchase">
+            <nav v-if="versions.length" aria-label="Kit version">
+              <p class="t-label mb-2">Version</p>
+              <div class="flex flex-wrap gap-2"><router-link v-for="item in versions" :key="item.id" :to="`/products/${item.id}`" :aria-current="item.id === product.id ? 'page' : undefined" :class="['chip', 'version', { 'is-on': item.id === product.id }]">{{ item.sku.endsWith('-SOLDERED') ? 'Soldered headers + breadboard' : 'Standard kit' }} · {{ formatLKR(item.price) }}</router-link></div>
+            </nav>
             <fieldset v-if="product.colors?.length" :class="{ 'has-error': colorError }">
               <legend class="t-label mb-2">Colour<span v-if="selectedColor" class="text-[var(--ink)]">: {{ selectedColor }}</span></legend>
               <div class="flex flex-wrap gap-2"><button v-for="color in product.colors" :key="color" type="button" :aria-pressed="selectedColor === color" :class="['chip', { 'is-on': selectedColor === color }]" @click="chooseColor(color)">{{ color }}</button></div>
@@ -255,6 +265,7 @@ onBeforeUnmount(() => { observer?.disconnect(); document.documentElement.style.r
 .purchase fieldset { border: 0; padding: 0; margin: 0; }
 .has-error .chip { border-color: var(--danger); }
 .chip { min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 8px; font-weight: 500; color: var(--ink); background: var(--surface); }
+.version { display: inline-flex; align-items: center; }
 .chip.is-on { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 .qty-row { display: flex; align-items: center; gap: 14px; }
 .stepper { display: inline-flex; align-items: center; height: 48px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); }

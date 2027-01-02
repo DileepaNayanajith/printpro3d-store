@@ -71,6 +71,14 @@ const codes = [
     how: 'Flash it to a D1 Mini (board “LOLIN(WEMOS) D1 R2 & mini”, CPU 160 MHz). Join the “PrintPro3D-Gyro” Wi-Fi (password 12345678), open https://192.168.4.1, tap START and tilt to drive. Not yet tested on a real board.',
     files: ['/codes/gyro-car/GyroCar.ino'],
   },
+  {
+    id: 'heart-ecg',
+    name: 'Heart rate and ECG monitor',
+    board: 'ESP32-C3 SuperMini + MAX30102 + AD8232 + OLED',
+    about: 'See your pulse and a live ECG wave on a small OLED screen. For learning only, not a medical device.',
+    how: 'Open it in the Arduino IDE, install the Adafruit SSD1306 and GFX libraries, and flash it to an ESP32-C3 SuperMini. The wiring is listed at the top of the code. While the ECG pads are on a person, power it only from a power bank that is not charging, never from a wall charger or a computer. Do not use it with a pacemaker or other implant. Not yet tested on a real board.',
+    files: ['/codes/heart-ecg/HeartMonitor.ino'],
+  },
 ] as const
 
 const chosen = ref<(typeof robots)[number]['id']>('mochi-mini')
