@@ -21,7 +21,7 @@ const float FINGER = 50000;  // infrared level that means a finger is on the sen
 
 Adafruit_SSD1306 oled(128, 64, &Wire, -1);
 
-// Finds beats: adds up how fast the signal moves, then looks for bursts
+// Finds beats by looking for fast changes in the signal
 struct Beat {
   float win[32] = {0}, sum = 0, level = 0, top = 0;
   int n, pos = 0, count = 0;
@@ -51,7 +51,7 @@ struct Beat {
     uint32_t s[5];
     memcpy(s, rr, sizeof(s));
     for (int i = 0; i < 4; i++) for (int j = i + 1; j < 5; j++) if (s[j] < s[i]) { uint32_t t = s[i]; s[i] = s[j]; s[j] = t; }
-    return 60000 / s[2];  // middle value, so one wrong beat does not matter
+    return 60000 / s[2];  // middle value
   }
 };
 
@@ -59,10 +59,10 @@ Beat ecgBeat(25), pulseBeat(16);
 volatile float ecgWave[128], pulseWave[128];
 volatile int ecgPos = 0, pulsePos = 0, ecgBpm = 0;
 volatile bool padsOn = false;
-bool sensorOk = false, finger = false;
+bool sensorOk = false, finger = false, is100 = false;
 int pulseBpm = 0, oxygen = 0;
 
-// ---------- ECG: read exactly 250 times a second ----------
+// ECG: read exactly 250 times a second
 void ecgTask(void *) {
   float h[5] = {0}, old[5] = {0}, pick = 0, base = 0;
   int i = 0, k = 0;
@@ -82,12 +82,12 @@ void ecgTask(void *) {
     base += (v - base) * 0.004;
     ecgBeat.feed(move, now);
     ecgBpm = ecgBeat.bpm(now);
-    if (fabsf(v - base) >= fabsf(pick)) pick = v - base;  // keep the sharp peak for the screen
+    if (fabsf(v - base) >= fabsf(pick)) pick = v - base;
     if (++k == 5) { k = 0; ecgWave[ecgPos] = pick; ecgPos = (ecgPos + 1) % 128; pick = 0; }
   }
 }
 
-// ---------- MAX30102 finger sensor ----------
+// MAX30102 or MAX30100 finger sensor
 void put(uint8_t reg, uint8_t val) {
   Wire.beginTransmission(MAX_ADDR);
   Wire.write(reg);
@@ -101,13 +101,15 @@ uint8_t get(uint8_t reg) {
   return Wire.read();
 }
 bool startSensor() {
-  if (get(0xFF) != 0x15) return false;  // MAX30102 part number
-  put(0x09, 0x40); delay(50);           // reset
-  put(0x08, 0x50);                      // average 4 readings
-  put(0x0A, 0x2F);                      // 400 readings a second, 18 bit
-  put(0x0C, 0x24); put(0x0D, 0x24);     // red and infrared LED about 7 mA
-  put(0x04, 0); put(0x05, 0); put(0x06, 0);
-  put(0x09, 0x03);                      // red + infrared
+  uint8_t id = get(0xFF);
+  if (id != 0x15 && id != 0x11) return false;
+  is100 = id == 0x11;  // the older MAX30100 works too
+  put(is100 ? 0x06 : 0x09, 0x40); delay(50);  // reset
+  if (is100) { put(0x07, 0x47); put(0x09, 0x44); put(0x06, 0x03); return true; }
+  put(0x08, 0x50);                   // average 4 readings
+  put(0x0A, 0x2F);                   // 400 readings a second, 18 bit
+  put(0x0C, 0x24); put(0x0D, 0x24);  // red and infrared LED about 7 mA
+  put(0x09, 0x03);                   // red + infrared
   return true;
 }
 
@@ -119,7 +121,7 @@ void pulseSample(float red, float ir, uint32_t now) {
   dcR += (red - dcR) * 0.02;
   dcI += (ir - dcI) * 0.02;
   float acR = red - dcR, acI = ir - dcI;
-  smooth += (-acI - smooth) * 0.2;  // blood absorbs light, so turn the wave the right way up
+  smooth += (-acI - smooth) * 0.2;
   if (++n <= 0) { prev = smooth; return; }  // first 2 seconds settle
   pulseBeat.feed(max(0.0f, smooth - prev), now);
   prev = smooth;
@@ -136,23 +138,26 @@ void pulseSample(float red, float ir, uint32_t now) {
 }
 
 void readSensor() {
-  int ready = (get(0x04) - get(0x06)) & 31;
+  int ready = is100 ? (get(0x02) - get(0x04)) & 15 : (get(0x04) - get(0x06)) & 31;
+  int size = is100 ? 4 : 6;  // bytes in one reading
   uint32_t now = millis();
   while (ready > 0) {
     int c = min(ready, 16);
     Wire.beginTransmission(MAX_ADDR);
-    Wire.write(0x07);
-    if (Wire.endTransmission(false) || Wire.requestFrom(MAX_ADDR, (uint8_t)(c * 6)) != c * 6) return;
+    Wire.write(is100 ? 0x05 : 0x07);
+    if (Wire.endTransmission(false) || Wire.requestFrom(MAX_ADDR, (uint8_t)(c * size)) != c * size) return;
     for (int i = 0; i < c; i++) {
-      uint32_t v[2];
-      for (int j = 0; j < 2; j++) { v[j] = (uint32_t)(Wire.read() & 3) << 16; v[j] |= (uint32_t)Wire.read() << 8; v[j] |= Wire.read(); }
+      uint32_t v[2] = {0, 0};
+      for (int j = 0; j < size; j++) { uint32_t &x = v[j / (size / 2)]; x = x << 8 | Wire.read(); }
       ready--;
-      pulseSample(v[0], v[1], now - ready * 10);  // one reading every 10 ms
+      // MAX30100 sends infrared first with 16 bits, MAX30102 sends red first with 18 bits
+      if (is100) pulseSample(v[1] * 4, v[0] * 4, now - ready * 10);
+      else pulseSample(v[0] & 0x3FFFF, v[1] & 0x3FFFF, now - ready * 10);
     }
   }
 }
 
-// ---------- screen ----------
+// screen
 void drawWave(volatile float *w, int start) {
   float lo = 1e9, hi = -1e9;
   for (int i = 0; i < 128; i++) { lo = min(lo, (float)w[i]); hi = max(hi, (float)w[i]); }
@@ -181,7 +186,7 @@ void draw() {
   oled.print(ecg ? "ECG" : finger ? "PULSE" : "");
   if (ecg) drawWave(ecgWave, ecgPos);
   else if (finger) drawWave(pulseWave, pulsePos);
-  else { oled.setCursor(0, 36); oled.print(sensorOk ? "Put finger on sensor\nor connect ECG pads" : "MAX30102 not found\nCheck SDA 6, SCL 7"); }
+  else { oled.setCursor(0, 36); oled.print(sensorOk ? "Put finger on sensor\nor connect ECG pads" : "Sensor not found\nCheck SDA 6, SCL 7"); }
   oled.display();
 }
 
